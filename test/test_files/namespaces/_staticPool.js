@@ -110,7 +110,6 @@ describe("_staticPool.", async () => {
         expect(ret[0].pid !== undefined).to.be.true
         expect(ret[0].state !== undefined).to.be.true
 
-        console.log(ret)
         expect(ret[0].timestamp !== undefined).to.be.true
 
         pool.destroy()

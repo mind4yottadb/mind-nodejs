@@ -98,8 +98,6 @@ describe("_staticPool.", async () => {
         await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
 
         const ret = await pool.devOps.getServerStats()
-        expect(ret[0].cpu.cstime !== undefined).to.be.true
-        expect(ret[0].cpu.cutime !== undefined).to.be.true
         expect(ret[0].cpu.stime !== undefined).to.be.true
         expect(ret[0].cpu.utime !== undefined).to.be.true
 
@@ -111,6 +109,9 @@ describe("_staticPool.", async () => {
 
         expect(ret[0].pid !== undefined).to.be.true
         expect(ret[0].state !== undefined).to.be.true
+
+        console.log(ret)
+        expect(ret[0].timestamp !== undefined).to.be.true
 
         pool.destroy()
     });

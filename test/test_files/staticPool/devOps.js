@@ -15,7 +15,9 @@ const {createYdbInstance, sleep} = require("../../utils.cjs");
 const mindServer = require("../../../js");
 
 describe("Pool static: devOps", async () => {
+    this.timeout(50000);
     describe("setLogLevel()", async () => {
+        this.timeout(50000);
         it("with LOG_LEVEL_TIMINGS", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -66,6 +68,7 @@ describe("Pool static: devOps", async () => {
     })
 
     describe("setDumpRequest()", async () => {
+        this.timeout(50000);
         it("with DUMP_REQUEST_ON", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')

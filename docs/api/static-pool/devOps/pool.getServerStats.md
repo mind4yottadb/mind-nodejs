@@ -39,10 +39,9 @@ The following structure is returned:
 |-----------------|:--------:|:---------------------------------------------------------------------------------------------------------|
 | `pid`           |  number  | The process ID                                                                                           |
 | `state`         |  string  | The current process state                                                                                |
+| `timestamp`     |  number  | The Unix Time with microsecond resolution.                                                               |
 | `cpu.utime`     |  number  | The CPU user time                                                                                        |
 | `cpu.stime`     |  number  | The CPU system time                                                                                      |
-| `cpu.cutime`    |  number  | The CPU children user time                                                                               |
-| `cpu.cstime`    |  number  | The CPU children system time                                                                             |
 | `memory.VmHWM`  |  number  | The peak physical memory (in kilobytes) a process has used since it started.                             |
 | `memory.VmLck`  |  number  | The amount of locked virtual memory (in kilobytes) currently held in physical RAM by a specific process  |
 | `memory.VmPeak` |  number  | The peak virtual memory size (address space) a process has used over its entire lifetime. (in kilobytes) |
@@ -69,40 +68,38 @@ console.dir(serverStats, {depth: 10})
 ````
 
 ````json
-  [
+[
     {
         cpu: {
-            cstime: 0,
-            cutime: 0,
-            stime: 5,
-            utime: 2
+            stime: 3,
+            utime: 3
         },
         memory: {
-            VmHWM: 99936,
+            VmHWM: 99876,
             VmLck: 0,
-            VmPeak: 177820,
-            VmRss: 99936,
-            VmSize: 177820
+            VmPeak: 177828,
+            VmRss: 99876,
+            VmSize: 177828
         },
-        pid: 5176,
-        state: 'R'
+        pid: 279536,
+        state: 'S',
+        timestamp: 1796137971886180
     },
     {
         cpu: {
-            cstime: 0,
-            cutime: 0,
-            stime: 4,
-            utime: 4
+            stime: 3,
+            utime: 3
         },
         memory: {
-            VmHWM: 100104,
+            VmHWM: 100052,
             VmLck: 0,
-            VmPeak: 177820,
-            VmRss: 100104,
-            VmSize: 177820
+            VmPeak: 177828,
+            VmRss: 100052,
+            VmSize: 177828
         },
-        pid: 5178,
-        state: 'D'
+        pid: 279538,
+        state: 'S',
+        timestamp: 1796137971886236
     }
 ]
   

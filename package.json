@@ -5,7 +5,7 @@
     "main": "js/index.js",
     "type": "commonjs",
     "scripts": {
-        "test": "mocha ./test/bootstrap.js --exit --recursive --timeout=300000 test/test_files/staticPool/dynamic-extensions.js",
+        "test": "mocha ./test/bootstrap.js --exit --recursive --timeout=300000 test/test_files",
         "test-uds": "mocha ./test/bootstrap.js --exit --recursive --timeout=300000 test/test-files-uds"
     },
     "repository": {

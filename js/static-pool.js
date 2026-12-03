@@ -647,6 +647,10 @@ module.exports = {
         that.stats.noMoreSlotsHitsResolved = 0
         that.stats.timeoutExpired = 0
         that.stats.remoteDisconnects = 0
+
+        that.stats.extendsDynamicDone = 0
+        that.stats.extendsDynamicReused = 0
+        that.stats.extendsDynamicRemoved = 0
     },
 
     devOps: {

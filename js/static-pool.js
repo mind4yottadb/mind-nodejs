@@ -28,7 +28,8 @@ module.exports = {
                     that.sessions.push({
                         session: session,
                         inUse: false,
-                        isExtension: false
+                        isExtension: false,
+                        isExtensionDynamic: false
                     })
 
                     session.on('disconnect', function () {
@@ -62,7 +63,7 @@ module.exports = {
                     }
                 })
 
-                // initialize the pids and register the unique guid for this pool
+                // initialize the pids and register the unique guid for this pool on the server
                 that.guid = await that.devOps.session._staticPool._register(that)
 
                 // and make it read only
@@ -79,6 +80,26 @@ module.exports = {
                 reject(err)
 
                 return
+            }
+
+            // are we using dynamic extensions?
+            if (that.poolOptions.extensions.dynamicMode.retainTime !== 0) {
+                setInterval(() => {
+                    // filter only extensions not in use
+                    const buffer = that.sessions.filter(session => session.isExtensionDynamic === true && session.inUse === false)
+
+                    // and check the expiration
+                    const timestamp = Date.now()
+                    buffer.forEach(session => {
+                        if ((timestamp - session.timestamp) / 1000 >= that.poolOptions.extensions.dynamicMode.retainTime) {
+                            // we can delete this
+                            session.isExtensionDynamic = false
+                            session.session.done()
+                            that.stats.extendsDynamicRemoved++
+                        }
+                    })
+
+                }, that.poolOptions.extensions.dynamicMode.retainTime * 1000)
             }
 
             that.host = host
@@ -303,13 +324,31 @@ module.exports = {
                 return
             }
 
+            // can we use dynamic extensions?
+            if (that.poolOptions.extensions.dynamicMode.retainTime > 0) {
+                const sessionsAvailable = that.sessions.filter(session => session.inUse === false && session.isExtension === true && session.isExtensionDynamic === true)
+                if (sessionsAvailable.length > 0) {
+                    // reuse extension
+                    sessionsAvailable[0].timestamp = Date.now()
+                    sessionsAvailable[0].inUse = true
+
+                    that.stats.extendsDynamicReused++
+
+                    resolve(sessionsAvailable[0].session)
+
+                    return
+                }
+            }
+
             // can we extend?
             if (that.extension > 0 && (that.extension - that.extensionInUse) > 0) {
                 const session = new classModule.exports.session
                 let connected = false
                 let socketError = 'Not set'
 
+                // *******************************
                 // implement retry circuitry
+                // *******************************
                 for (let retry = -1; retry <= (that.poolOptions.extensions.retry.count - 1); retry++) {
                     if (connected === true) break
 
@@ -335,8 +374,6 @@ module.exports = {
                 if (connected === false) {
                     that.stats.extendsCreatedInError++
 
-                    // console.log(socketError.message ? socketError.message : socketError)
-
                     reject((socketError.message ? socketError.message : socketError) + ' after ' + that.poolOptions.extensions.retry.count)
 
                     return
@@ -347,13 +384,16 @@ module.exports = {
                     session: session,
                     guid: session.session.GUID,
                     inUse: true,
-                    isExtension: true
+                    isExtension: true,
+                    isExtensionDynamic: that.poolOptions.extensions.dynamicMode.retainTime !== 0,
+                    timestamp: that.poolOptions.extensions.dynamicMode.retainTime === 0 ? 0 : Date.now()
                 }
 
                 that.sessions.push(newSession)
 
                 that.stats.extendsCreatedOk++
 
+                // update stats
                 const sessionsInUse = that.sessions.filter(session => session.inUse === true && session.isExtension === true)
                 if (sessionsInUse.length > that.stats.extendsPeak) that.stats.extendsPeak = sessionsInUse.length
 
@@ -361,18 +401,29 @@ module.exports = {
                     that: that,
                     newSession: newSession,
                     done: function () {
-                        const ix = that.sessions.findIndex(session => {
-                            return session.session.session.GUID === this.newSession.session.session.GUID
-                        })
-                        that.sessions[ix].session.disconnect()
+                        if (this.newSession.isExtensionDynamic === false) {
+                            // static extension
+                            const ix = that.sessions.findIndex(session => {
+                                return session.session.session.GUID === this.newSession.session.session.GUID
+                            })
 
-                        that.sessions.splice(ix, 1)
+                            that.sessions[ix].session.disconnect()
 
-                        that.extensionInUse--
+                            that.sessions.splice(ix, 1)
 
-                        that.stats.extendsDone++
+                            that.extensionInUse--
 
-                        that.stats.extendsRemoved++
+                            that.stats.extendsDone++
+
+                            that.stats.extendsRemoved++
+
+                        } else {
+                            // release to dynamic extension pool
+                            this.newSession.inUse = false
+                            this.newSession.timestamp = Date.now()
+
+                            that.stats.extendsDynamicDone++
+                        }
                     }
                 })
 
@@ -568,6 +619,9 @@ module.exports = {
                     extendsRemoved: utils.formatNumber(that.stats.extendsRemoved),
                     extendsPeak: utils.formatNumber(that.stats.extendsPeak),
                     extendsDone: utils.formatNumber(that.stats.extendsDone),
+                    extendsDynamicDone: utils.formatNumber(that.stats.extendsDynamicDone),
+                    extendsDynamicReused: utils.formatNumber(that.stats.extendsDynamicReused),
+                    extendsDynamicRemoved: utils.formatNumber(that.stats.extendsDynamicRemoved),
                     noMoreSlotsHits: utils.formatNumber(that.stats.noMoreSlotsHits),
                     noMoreSlotsHitsResolved: utils.formatNumber(that.stats.noMoreSlotsHitsResolved),
                     timeoutExpired: utils.formatNumber(that.stats.timeoutExpired),

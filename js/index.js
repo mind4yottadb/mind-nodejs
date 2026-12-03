@@ -282,6 +282,9 @@ module.exports = {
                     delay: 10,               // delay between the retries in ms. Values: 10 - 1000
                     delayRndMin: 10,         // minimum rnd value to be added to the delay in ms. Values: 1 - 100
                     delayRndMax: 20         // maximum rnd value to be added to the delay in ms. Values: 1 - 1000
+                },
+                dynamicMode: {
+                    retainTime: 0,           // if greater than 0, it will reuse the extension. Value is in SECONDS
                 }
             }
         }
@@ -306,6 +309,9 @@ module.exports = {
             extendsRemoved: 0,              // how many extends got removed
             extendsPeak: 0,                 // the maximum number of extensions used in the pool
             extendsDone: 0,                 // the number of extended sessions that were terminated with done()
+            extendsDynamicDone: 0,           // number of dynamic extensions done
+            extendsDynamicReused: 0,        // number of dynamic extensions re-used
+            extendsDynamicRemoved: 0,        // number of dynamic extensions removed
 
             noMoreSlotsHits: 0,             // how many times no more slots were available and the getSession() had to wait
             noMoreSlotsHitsResolved: 0,     // how many sessions got successfully released when pool is fully busy
@@ -436,6 +442,24 @@ module.exports = {
                             }
 
                             this.poolOptions.extensions.retry.delayRndMax = options.extensions.retry.delayRndMax
+                        }
+                    }
+
+                    if (options.extensions.dynamicMode) {
+                        if (typeof options.extensions.dynamicMode !== 'object' || options.extensions.dynamicMode === null) {
+                            throw new Error(errors.PARAM_NOT_OBJECT + 'extensions.dynamicMode must be an object')
+                        }
+
+                        if (options.extensions.dynamicMode.retainTime) {
+                            if (typeof (options.extensions.dynamicMode.retainTime) !== 'number') {
+                                throw new Error(errors.PARAM_NOT_NUMBER + 'dynamicMode.retainTime must be a number')
+                            }
+
+                            if (options.extensions.dynamicMode.retainTime < 0 || options.extensions.dynamicMode.retainTime > 100000) {
+                                throw new Error(errors.PARAM_BAD_VALUE + 'dynamicMode.retainTime must be >= 0 and < 100000')
+                            }
+
+                            this.poolOptions.extensions.dynamicMode.retainTime = options.extensions.dynamicMode.retainTime
                         }
                     }
                 }

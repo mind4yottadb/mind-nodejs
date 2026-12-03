@@ -782,14 +782,207 @@ describe("Pool static: creation / destroy", async () => {
                     expect(opt.poolOptions.extensions.retry.delayRndMax).to.equal(500)
                 });
             })
+
+            describe("extensions: dynamicMode", async () => {
+                it("options.extensions.dynamicMode as string", async () => {
+                    const options = {
+                        extensions: {
+                            dynamicMode: 'test'
+                        }
+                    }
+
+                    try {
+                        const pool = new mindServer.staticPool(4, 2, options)
+
+                    } catch (err) {
+                        expect(err.message).to.have.string('PARAM_NOT_OBJECT,extensions.dynamicMode must be an object')
+                    }
+                });
+
+                it("options.extensions.dynamicMode as string", async () => {
+                    const options = {
+                        extensions: {
+                            dynamicMode: 'test'
+                        }
+                    }
+
+                    try {
+                        const pool = new mindServer.staticPool(4, 2, options)
+
+                    } catch (err) {
+                        expect(err.message).to.have.string('PARAM_NOT_OBJECT,extensions.dynamicMode must be an object')
+                    }
+                });
+
+                it("options.extensions.dynamicMode as number", async () => {
+                    const options = {
+                        extensions: {
+                            dynamicMode: 12
+                        }
+                    }
+
+                    try {
+                        const pool = new mindServer.staticPool(4, 2, options)
+
+                    } catch (err) {
+                        expect(err.message).to.have.string('PARAM_NOT_OBJECT,extensions.dynamicMode must be an object')
+                    }
+                });
+
+                it("options.extensions.dynamicMode as boolean", async () => {
+                    const options = {
+                        extensions: {
+                            dynamicMode: true
+                        }
+                    }
+
+                    try {
+                        const pool = new mindServer.staticPool(4, 2, options)
+
+                    } catch (err) {
+                        expect(err.message).to.have.string('PARAM_NOT_OBJECT,extensions.dynamicMode must be an object')
+                    }
+                });
+
+                it("options.extensions.dynamicMode as null", async () => {
+                    const options = {
+                        extensions: {
+                            dynamicMode: null
+                        }
+                    }
+
+                    try {
+                        const pool = new mindServer.staticPool(4, 2, options)
+
+                    } catch (err) {
+                        expect(err.message).to.have.string('PARAM_NOT_OBJECT,extensions.dynamicMode must be an object')
+                    }
+                });
+
+                describe("extensions: dynamicMode.retainTime", async () => {
+                    it("dynamicMode.retainTime as string", async () => {
+                        const options = {
+                            extensions: {
+                                dynamicMode: {
+                                    retainTime: 'test'
+                                }
+                            }
+                        }
+
+                        try {
+                            const pool = new mindServer.staticPool(4, 2, options)
+
+                        } catch (err) {
+                            expect(err.message).to.have.string('PARAM_NOT_NUMBER,dynamicMode.retainTime must be a number')
+                        }
+                    });
+
+                    it("dynamicMode.retainTime as object", async () => {
+                        const options = {
+                            extensions: {
+                                dynamicMode: {
+                                    retainTime: {x: 'test'}
+                                }
+                            }
+                        }
+
+                        try {
+                            const pool = new mindServer.staticPool(4, 2, options)
+
+                        } catch (err) {
+                            expect(err.message).to.have.string('PARAM_NOT_NUMBER,dynamicMode.retainTime must be a number')
+                        }
+                    });
+
+                    it("dynamicMode.retainTime as boolean", async () => {
+                        const options = {
+                            extensions: {
+                                dynamicMode: {
+                                    retainTime: false
+                                }
+                            }
+                        }
+
+                        try {
+                            const pool = new mindServer.staticPool(4, 2, options)
+
+                        } catch (err) {
+                            expect(err.message).to.have.string('PARAM_NOT_NUMBER,dynamicMode.retainTime must be a number')
+                        }
+                    });
+
+                    it("dynamicMode.retainTime as invalid number", async () => {
+                        const options = {
+                            extensions: {
+                                dynamicMode: {
+                                    retainTime: -1
+                                }
+                            }
+                        }
+
+                        try {
+                            const pool = new mindServer.staticPool(4, 2, options)
+
+                        } catch (err) {
+                            expect(err.message).to.have.string('PARAM_BAD_VALUE,dynamicMode.retainTime must be >= 0 and < 100000')
+                        }
+                    });
+
+                    it("dynamicMode.retainTime as invalid number", async () => {
+                        const options = {
+                            extensions: {
+                                dynamicMode: {
+                                    retainTime: 100001
+                                }
+                            }
+                        }
+
+                        try {
+                            const pool = new mindServer.staticPool(4, 2, options)
+
+                        } catch (err) {
+                            expect(err.message).to.have.string('PARAM_BAD_VALUE,dynamicMode.retainTime must be >= 0 and < 100000')
+                        }
+                    });
+
+                    it("dynamicMode.retainTime as valid number", async () => {
+                        const options = {
+                            extensions: {
+                                dynamicMode: {
+                                    retainTime: 0
+                                }
+                            }
+                        }
+
+                        try {
+                            const pool = new mindServer.staticPool(4, 2, options)
+
+                        } catch (err) {
+                            expect(err.message).to.have.string('shouldn\'t happen')
+                        }
+                    });
+
+                    it("dynamicMode.retainTime as valid number", async () => {
+                        const options = {
+                            extensions: {
+                                dynamicMode: {
+                                    retainTime: 100000
+                                }
+                            }
+                        }
+
+                        try {
+                            const pool = new mindServer.staticPool(4, 2, options)
+
+                        } catch (err) {
+                            console.log(err.message)
+                            expect(err.message).to.have.string('shouldn\'t happen')
+                        }
+                    });
+                })
+            })
         })
     })
-
-
-
-
-
-
 
     describe("Pool creation: create()", async () => {
         it("invalid, missing parameters", async () => {

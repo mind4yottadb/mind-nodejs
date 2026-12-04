@@ -16,10 +16,10 @@ const pool = require('./pool')
 class Burst {
     commands = utils.getCommands()
 
-    run = async function () {
+    run = async function (params) {
         const commandsList = []
 
-        for (let ix = 0; ix < utils.getRandom(utils.params.burst.commandsSize.min, utils.params.burst.commandsSize.max + 1); ix++) {
+        for (let ix = 0; ix < utils.getRandom(params.burst.commandsSize.min, params.burst.commandsSize.max + 1); ix++) {
             commandsList.push({
                 command: this.commands[utils.getRandom(0, this.commands.length - 1)]
             })
@@ -44,7 +44,8 @@ class Burst {
                 break
             }
 
-            const delay = utils.getRandom(utils.params.burst.separation.min, utils.params.burst.separation.max)
+            const delay = utils.getRandom(params.burst.separation.min, params.burst.separation.max)
+
             if (utils.params.logging === true) {
                 console.log('Delay: ' + delay)
             }

@@ -80,6 +80,7 @@ const start = async (params = {}) => {
 
     let previousSessions = 0
 
+    // setup the dumping
     if (utils.params.dumpTotals === true) {
         setInterval(async () => {
             const status = pool.pool.getStatus()
@@ -100,37 +101,39 @@ const start = async (params = {}) => {
         }, 60000 * utils.params.dumpTotalsDelay)
     }
 
-    if (utils.params.singleShot === false) {
-        let counter = 0
+    // start the main loop
+    await mainLoop()
+}
 
-        while (true) {
-            console.log('counter: ', counter)
+const mainLoop = async function (slot) {
+    const totalSlots = utils.params.slots.length
+    let currentSlot = 0
+    let params
 
-            if (counter < 2) {
-                await _singleShot()
-            }
+    while (true) {
+        await _singleShot(utils.params.slots[currentSlot])
 
-            await utils.sleep(60000 * utils.params.mainLoopDelay)
-
-            counter++
+        currentSlot++
+        if (currentSlot === totalSlots) {
+            currentSlot = 0
         }
-    } else {
-        await _singleShot()
-
-        await utils.sleep(1000 * utils.params.singleShotTimeout)
-
-        console.log(pool.pool.getStatus())
-
-        process.exit()
     }
+
 }
 
 const _singleShot = async function (params = {}) {
-    for (let i = 0; i < utils.params.mainLoopThreads; i++) {
+    // loop here for the total duration of the slot
+
+
+    for (let i = 0; i < params.mainLoopThreads; i++) {
         const session = new Session()
-        session.run()
-        await utils.sleep(utils.params.session.initDelay)
+
+        session.run(params)
+
+        await utils.sleep(params.session.initDelay)
     }
+
+    await utils.sleep(60000 * params.mainLoopDelay)
 }
 
 start({})

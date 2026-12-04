@@ -14,13 +14,14 @@ const Burst = require('./burst')
 const utils = require('./utils')
 
 class Session {
-    run = async function () {
-        for (let ix = utils.params.session.bustsSize.min; ix < utils.params.session.bustsSize.max; ix++) {
+    run = async function (params) {
+        for (let ix = params.session.bustsSize.min; ix < params.session.bustsSize.max; ix++) {
             const burst = new Burst()
 
             await burst.run()
 
-            const delay = (utils.getRandom(utils.params.session.distance.min, utils.params.session.distance.max))
+            const delay = (utils.getRandom(params.session.distance.min, params.session.distance.max))
+
             if (utils.params.logging === true) {
                 console.log('sleeping...' + delay)
             }

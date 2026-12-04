@@ -31,8 +31,6 @@ module.exports = {
             extension: 500,
             extensionDynamicTime: 30
         },
-        singleShot: false,
-        singleShotTimeout: 30,      // seconds
 
         logging: false,
         dumpTotals: true,

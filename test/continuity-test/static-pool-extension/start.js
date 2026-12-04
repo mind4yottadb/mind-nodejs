@@ -14,6 +14,7 @@ const pool = require('./pool')
 const Session = require('./session')
 const utils = require('./utils')
 const {formatNumber} = require('../../../js/utils')
+const dump = require('./dumpToDisk')
 
 const process = require('process')
 
@@ -56,6 +57,24 @@ const start = async (params = {}) => {
     // merge incoming params
     utils.params = {...utils.params, ...params}
 
+
+    // display splash screen
+    const now = new Date()
+    console.log(now.toDateString(), '', now.toTimeString())
+    console.log('Dump to screen: ', utils.params.dumpTotals)
+    console.log('Dump to disk: ', utils.params.dumpToDisk.enabled)
+    if (utils.params.dumpToDisk.enabled === true) {
+        // display filename
+    }
+    console.log('Steps:', utils.params.slots.length)
+    utils.params.slots.forEach((slot, ix) => {
+        console.log('***********************')
+        console.log('Step ' + (ix + 1) + ": " + slot.name)
+        console.log('Duration: ' + slot.duration + ' minutes: ')
+    })
+    console.log()
+
+    // initialize the pool
     console.log('Pool init...')
     await pool.init(utils.params.pool.size, utils.params.pool.extension, {
         extensions: {
@@ -65,11 +84,16 @@ const start = async (params = {}) => {
         }
     })
     console.log('Pool OK')
+    console.log('Starting sequencer...')
 
-    console.log('\nTimestamp totSessions / sessionsInUse / maxSessions / extensions ( extensionsInError )\n')
+    // dump header if needed
+    if (utils.params.dumpTotals === true && utils.params.dumpTotalsAsObject === false) {
+        console.log('\nTimestamp totSessions / sessionsInUse / maxSessions / extensions ( extensionsInError )\n')
+    }
 
     startTime = Date.now()
 
+    // mount event handlers
     pool.pool.on('noMoreSlotsHits', () => {
         console.log('noMoreSlotsHits')
     })
@@ -80,57 +104,76 @@ const start = async (params = {}) => {
 
     let previousSessions = 0
 
-    if (utils.params.dumpTotals === true) {
+    // setup the disk dumping if needed
+    if (utils.params.dumpToDisk.enabled === true) dump.init()
+
+    if (utils.params.dumpTotals === true || utils.params.dumpToDisk.enabled === true) {
         setInterval(async () => {
-            const status = pool.pool.getStatus()
+            // dump to screen
+            if (utils.params.dumpTotals === true) {
+                const status = pool.pool.getStatus()
 
-            if (utils.params.dumpTotalsAsObject === true) {
-                console.log(status)
+                if (utils.params.dumpTotalsAsObject === true) {
+                    console.log(status)
 
-            } else {
-                const now = new Date()
-                const nowFormatted = now.toTimeString().split(' ')[0]
-                const sessionsInUse = pool.pool.sessions.filter(session => session.inUse === true && session.isExtension === false)
+                } else {
+                    const now = new Date()
+                    const nowFormatted = now.toTimeString().split(' ')[0]
+                    const sessionsInUse = pool.pool.sessions.filter(session => session.inUse === true && session.isExtension === false)
 
-                lastSessionsPerSec = (status.stats.sessionsCreatedOk - previousSessions) / (60 * utils.params.dumpTotalsDelay)
-                previousSessions = status.stats.sessionsCreatedOk
-                console.log(nowFormatted + ':', status.stats.sessionsCreatedOk.toLocaleString().replaceAll('.', ','), '/', sessionsInUse.length, '/', status.stats.sessionsPeak, '/', status.stats.extendsCreatedOk.toLocaleString().replaceAll('.', ','), '(', status.stats.extendsCreatedInError, '),', '  Sessions / sec: ', lastSessionsPerSec.toFixed(0))
+                    lastSessionsPerSec = (status.stats.sessionsCreatedOk - previousSessions) / (60 * utils.params.dumpTotalsDelay)
+                    previousSessions = status.stats.sessionsCreatedOk
+                    console.log(nowFormatted + ':', status.stats.sessionsCreatedOk.toLocaleString().replaceAll('.', ','), '/', sessionsInUse.length, '/', status.stats.sessionsPeak, '/', status.stats.extendsCreatedOk.toLocaleString().replaceAll('.', ','), '(', status.stats.extendsCreatedInError, '),', '  Sessions / sec: ', lastSessionsPerSec.toFixed(0))
+                }
             }
 
+            // dump to disk
+            if (utils.params.dumpToDisk.enabled === true) {
+
+            }
         }, 60000 * utils.params.dumpTotalsDelay)
     }
 
-    if (utils.params.singleShot === false) {
-        let counter = 0
+    // start the main loop
+    await mainLoop()
+}
 
-        while (true) {
-            console.log('counter: ', counter)
+const mainLoop = async function (slot) {
+    let currentSlot = 0
 
-            if (counter < 2) {
-                await _singleShot()
-            }
+    while (true) {
 
-            await utils.sleep(60000 * utils.params.mainLoopDelay)
+        await _singleShot(utils.params.slots[currentSlot])
 
-            counter++
+        currentSlot++
+
+        if (currentSlot === utils.params.slots.length) {
+            currentSlot = 0
         }
-    } else {
-        await _singleShot()
-
-        await utils.sleep(1000 * utils.params.singleShotTimeout)
-
-        console.log(pool.pool.getStatus())
-
-        process.exit()
     }
 }
 
 const _singleShot = async function (params = {}) {
-    for (let i = 0; i < utils.params.mainLoopThreads; i++) {
-        const session = new Session()
-        session.run()
-        await utils.sleep(utils.params.session.initDelay)
+    // loop here for the total duration of the slot
+    let minutesCounter = 0
+
+    console.log('Executing slot: ' + params.name)
+    while (minutesCounter < params.duration) {
+        for (let i = 0; i < params.mainLoopThreads; i++) {
+            const session = new Session()
+
+            session.run(params)
+
+            await utils.sleep(params.session.initDelay)
+
+        }
+
+        await utils.sleep(60000 * params.mainLoopDelay)
+
+        minutesCounter += params.mainLoopDelay + (params.mainLoopThreads * params.session.initDelay / 1000 / 60)
     }
+    console.log('Slot execution completed...')
+    console.log('*****************************')
 }
 
 start({})

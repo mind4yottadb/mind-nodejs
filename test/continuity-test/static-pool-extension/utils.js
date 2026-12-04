@@ -29,30 +29,29 @@ module.exports = {
         pool: {
             size: 5,
             extension: 500,
-            extensionDynamicTime: 30
+            extensionDynamicTime: 30 // seconds
         },
-        singleShot: false,
-        singleShotTimeout: 30,      // seconds
 
         logging: false,
-        dumpTotals: true,
+        dumpTotals: false,
         dumpTotalsAsObject: true,
         dumpToDisk: {
             enabled: true,
             format: 'csv',
-            dir: '',
-            filename: '',
+            dir: '/tmp/',
+            filename: '_mind-dump',
             extension: '.dat'
         },
         dumpTotalsDelay: 1,         // in minutes
 
         slots: [
             {
-                duration: 30,               // minutes
-                mainLoopThreads: 500,
+                name: 'morning breeze',
+                duration: 2,               // minutes
+                mainLoopThreads: 100,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 100,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -71,17 +70,15 @@ module.exports = {
                         min: 30,
                         max: 60
                     },
-                    commands: {
-                        includeDb: true,
-                    }
                 },
             },
             {
-                duration: 30,               // minutes
-                mainLoopThreads: 500,
+                name: 'morning breeze 2',
+                duration: 2,               // minutes
+                mainLoopThreads: 100,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 10,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -100,13 +97,11 @@ module.exports = {
                         min: 30,
                         max: 60
                     },
-                    commands: {
-                        includeDb: true,
-                    }
                 },
             },
             {
-                duration: 30,               // minutes
+                name: 'morning breeze3',
+                duration: 4,               // minutes
                 mainLoopThreads: 500,
                 mainLoopDelay: 1,           // minutes
                 session: {
@@ -129,9 +124,6 @@ module.exports = {
                         min: 30,
                         max: 60
                     },
-                    commands: {
-                        includeDb: true,
-                    }
                 },
             }
         ],
@@ -181,7 +173,6 @@ module.exports = {
             }
         ]
 
-        if (module.exports.params.burst.commands.includeDb === true) {
             const dbCommands = [
                 {
                     exec: async function (mindSession) {
@@ -222,7 +213,6 @@ module.exports = {
             ]
 
             commands.push(...dbCommands)
-        }
 
         return commands
     },

@@ -29,30 +29,29 @@ module.exports = {
         pool: {
             size: 5,
             extension: 500,
-            extensionDynamicTime: 30
+            extensionDynamicTime: 120 // seconds
         },
-        singleShot: false,
-        singleShotTimeout: 30,      // seconds
 
         logging: false,
-        dumpTotals: true,
+        dumpTotals: false,
         dumpTotalsAsObject: true,
         dumpToDisk: {
             enabled: true,
             format: 'csv',
-            dir: '',
-            filename: '',
-            extension: '.dat'
+            dir: 'c:/Windows/Temp/mind/',
+            filename: 'cont-test',
+            extension: 'dat'
         },
         dumpTotalsDelay: 1,         // in minutes
 
         slots: [
             {
-                duration: 30,               // minutes
-                mainLoopThreads: 500,
+                name: 'regular',
+                duration: 5,               // minutes
+                mainLoopThreads: 200,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -71,17 +70,15 @@ module.exports = {
                         min: 30,
                         max: 60
                     },
-                    commands: {
-                        includeDb: true,
-                    }
                 },
             },
             {
-                duration: 30,               // minutes
-                mainLoopThreads: 500,
+                name: 'stressed',
+                duration: 5,               // minutes
+                mainLoopThreads: 300,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -100,17 +97,15 @@ module.exports = {
                         min: 30,
                         max: 60
                     },
-                    commands: {
-                        includeDb: true,
-                    }
                 },
             },
             {
-                duration: 30,               // minutes
-                mainLoopThreads: 500,
+                name: 'relaxed',
+                duration: 15,               // minutes
+                mainLoopThreads: 5,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 1000,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -129,9 +124,6 @@ module.exports = {
                         min: 30,
                         max: 60
                     },
-                    commands: {
-                        includeDb: true,
-                    }
                 },
             }
         ],
@@ -181,7 +173,6 @@ module.exports = {
             }
         ]
 
-        if (module.exports.params.burst.commands.includeDb === true) {
             const dbCommands = [
                 {
                     exec: async function (mindSession) {
@@ -222,7 +213,6 @@ module.exports = {
             ]
 
             commands.push(...dbCommands)
-        }
 
         return commands
     },

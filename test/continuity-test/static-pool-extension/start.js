@@ -17,9 +17,12 @@ const {formatNumber} = require('../../../js/utils')
 const dump = require('./dumpToDisk')
 
 const process = require('process')
+const {dumpRecord} = require("./dumpToDisk");
 
 let startTime
 let lastSessionsPerSec = 0
+let currentSlot = 0
+let currentSlotObj = {}
 
 process.on('SIGINT', () => {
     const endTime = Date.now()
@@ -57,6 +60,8 @@ const start = async (params = {}) => {
     // merge incoming params
     utils.params = {...utils.params, ...params}
 
+    // setup the disk dumping if needed
+    if (utils.params.dumpToDisk.enabled === true) dump.init()
 
     // display splash screen
     const now = new Date()
@@ -65,12 +70,14 @@ const start = async (params = {}) => {
     console.log('Dump to disk: ', utils.params.dumpToDisk.enabled)
     if (utils.params.dumpToDisk.enabled === true) {
         // display filename
+        console.log('Filename: ', dump.filename)
     }
     console.log('Steps:', utils.params.slots.length)
     utils.params.slots.forEach((slot, ix) => {
         console.log('***********************')
         console.log('Step ' + (ix + 1) + ": " + slot.name)
         console.log('Duration: ' + slot.duration + ' minutes: ')
+        console.log()
     })
     console.log()
 
@@ -83,8 +90,8 @@ const start = async (params = {}) => {
             }
         }
     })
-    console.log('Pool OK')
-    console.log('Starting sequencer...')
+    console.log('Pool OK\n\n')
+    console.log('Starting sequencer...\n')
 
     // dump header if needed
     if (utils.params.dumpTotals === true && utils.params.dumpTotalsAsObject === false) {
@@ -103,9 +110,6 @@ const start = async (params = {}) => {
     })
 
     let previousSessions = 0
-
-    // setup the disk dumping if needed
-    if (utils.params.dumpToDisk.enabled === true) dump.init()
 
     if (utils.params.dumpTotals === true || utils.params.dumpToDisk.enabled === true) {
         setInterval(async () => {
@@ -129,7 +133,7 @@ const start = async (params = {}) => {
 
             // dump to disk
             if (utils.params.dumpToDisk.enabled === true) {
-
+                dump.dumpRecord(currentSlotObj)
             }
         }, 60000 * utils.params.dumpTotalsDelay)
     }
@@ -139,11 +143,10 @@ const start = async (params = {}) => {
 }
 
 const mainLoop = async function (slot) {
-    let currentSlot = 0
-
     while (true) {
 
-        await _singleShot(utils.params.slots[currentSlot])
+        currentSlotObj = utils.params.slots[currentSlot]
+        await _singleShot(currentSlotObj)
 
         currentSlot++
 
@@ -173,7 +176,7 @@ const _singleShot = async function (params = {}) {
         minutesCounter += params.mainLoopDelay + (params.mainLoopThreads * params.session.initDelay / 1000 / 60)
     }
     console.log('Slot execution completed...')
-    console.log('*****************************')
+    console.log('*****************************\n')
 }
 
 start({})

@@ -29,7 +29,7 @@ module.exports = {
         pool: {
             size: 5,
             extension: 500,
-            extensionDynamicTime: 30 // seconds
+            extensionDynamicTime: 120 // seconds
         },
 
         logging: false,
@@ -38,20 +38,20 @@ module.exports = {
         dumpToDisk: {
             enabled: true,
             format: 'csv',
-            dir: '/tmp/',
-            filename: '_mind-dump',
-            extension: '.dat'
+            dir: 'c:/Windows/Temp/mind/',
+            filename: 'cont-test',
+            extension: 'dat'
         },
         dumpTotalsDelay: 1,         // in minutes
 
         slots: [
             {
-                name: 'morning breeze',
-                duration: 2,               // minutes
-                mainLoopThreads: 100,
+                name: 'regular',
+                duration: 5,               // minutes
+                mainLoopThreads: 200,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 100,          // ms
+                    initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -73,12 +73,12 @@ module.exports = {
                 },
             },
             {
-                name: 'morning breeze 2',
-                duration: 2,               // minutes
-                mainLoopThreads: 100,
+                name: 'stressed',
+                duration: 5,               // minutes
+                mainLoopThreads: 300,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 10,          // ms
+                    initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -100,12 +100,12 @@ module.exports = {
                 },
             },
             {
-                name: 'morning breeze3',
-                duration: 4,               // minutes
-                mainLoopThreads: 500,
+                name: 'relaxed',
+                duration: 15,               // minutes
+                mainLoopThreads: 5,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 1000,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80

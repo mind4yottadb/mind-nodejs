@@ -15,7 +15,6 @@ const fs = require('fs')
 const utils = require('./utils')
 const pool = require('./pool')
 
-let filename = ''
 let prevSessions = 0
 
 const fields = [
@@ -36,7 +35,11 @@ const fields = [
         value: ''
     },
     {
-        name: 'Total sessions',
+        name: 'All sessions',
+        value: ''
+    },
+    {
+        name: 'Extensions only',
         value: ''
     },
     {
@@ -47,16 +50,20 @@ const fields = [
 
 module.exports = {
     init: function () {
-        // open files
-        this.filename = utils.params.dumpToDisk.dir
+        // adjust path if needed
+        this.filename = this.reportFilename = utils.params.dumpToDisk.dir
         if (this.filename.slice(-1) !== '/') {
             this.filename += '/'
+            this.reportFilename += '/'
         }
 
-        this.filename += utils.params.dumpToDisk.filename + '_' + Date.now() + '.' + utils.params.dumpToDisk.extension
+        // create filenames
+        this.filename += utils.params.dumpToDisk.filename + '_' + utils.params.name + '_' + Date.now() + '.' + utils.params.dumpToDisk.extension
+        this.reportFilename += utils.params.dumpToDisk.filename + '_' + utils.params.name + '_report_' + Date.now() + '.txt'
 
         let recordData = ''
 
+        // create the header string
         fields.forEach(field => {
             recordData += field.name + ', '
         })
@@ -64,13 +71,11 @@ module.exports = {
 
         //write header
         fs.writeFileSync(this.filename, recordData)
-
     },
 
     dumpRecord: function (slot) {
         // get data
         const status = pool.pool.getStatus()
-
 
         // build string
         let recordData = ''
@@ -90,20 +95,30 @@ module.exports = {
                     recordData += status.sessionsTotal - status.size + ','
                     break
                 case 4:
-                    recordData += status.stats.sessionsCreatedOk + ','
+                    recordData += (status.stats.sessionsDone + status.stats.extendsDynamicDone) + ','
                     break
                 case 5:
-                    recordData += status.stats.sessionsCreatedOk - prevSessions + ','
+                    recordData += status.stats.extendsDynamicDone + ','
+                    break
+                case 6:
+                    recordData += (status.stats.sessionsDone + status.stats.extendsDynamicDone) - prevSessions + ','
                     break
             }
         })
 
         prevSessions = status.stats.sessionsCreatedOk
+
         // write data
         fs.appendFileSync(this.filename, recordData + '\n')
     },
 
-    filename: ''
+    dumpReport: function (report) {
+        //write report
+        fs.writeFileSync(this.reportFilename, report)
+    },
+
+    filename: '',
+    reportFilename: '',
 }
 
 

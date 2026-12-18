@@ -48,7 +48,7 @@ module.exports = {
             {
                 name: 'regular',
                 duration: 5,               // minutes
-                mainLoopThreads: 200,
+                mainLoopThreads: 300,
                 mainLoopDelay: 1,           // minutes
                 session: {
                     initDelay: 150,          // ms
@@ -75,7 +75,7 @@ module.exports = {
             {
                 name: 'stressed',
                 duration: 5,               // minutes
-                mainLoopThreads: 300,
+                mainLoopThreads: 600,
                 mainLoopDelay: 1,           // minutes
                 session: {
                     initDelay: 150,          // ms
@@ -85,7 +85,7 @@ module.exports = {
                     },
                     distance: {             // is seconds
                         min: 2,
-                        max: 8
+                        max: 5
                     }
                 },
                 burst: {
@@ -94,8 +94,8 @@ module.exports = {
                         max: 10
                     },
                     separation: {           // in ms.
-                        min: 30,
-                        max: 60
+                        min: 10,
+                        max: 40
                     },
                 },
             },
@@ -118,7 +118,7 @@ module.exports = {
                 burst: {
                     commandsSize: {
                         min: 3,
-                        max: 10
+                        max: 7
                     },
                     separation: {           // in ms.
                         min: 30,

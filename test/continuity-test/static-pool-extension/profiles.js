@@ -1,0 +1,326 @@
+/*###############################################################
+#                                                               #
+# Copyright (c) 2026 DnaSoft BV and/or its subsidiaries.        #
+# All rights reserved.                                          #
+#                                                               #
+#   This source code contains the intellectual property         #
+#   of its copyright holder(s), and is made available           #
+#   under a license.  If you do not know the terms of           #
+#   the license, please stop and do not read further.           #
+#                                                               #
+###############################################################*/
+
+const profiles = []
+
+const params = {
+    logging: false,
+    dumpTotals: false,
+    dumpTotalsAsObject: true,
+    dumpToDisk: {
+        enabled: true,
+        format: 'csv',
+        dir: 'c:/Windows/Temp/mind/',
+        filename: 'mind-',
+        extension: 'dat'
+    },
+    dumpTotalsDelay: 1,         // in minutes
+}
+
+const templates = [
+    {
+        pool: {
+            size: 5,
+            extension: 500,
+            extensionDynamicTime: 120, // seconds
+            port: 10000
+        },
+        slots: [
+            {
+                name: 'regular',
+                duration: 5,               // minutes
+                mainLoopThreads: 300,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'stressed',
+                duration: 5,               // minutes
+                mainLoopThreads: 600,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 5
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 10,
+                        max: 40
+                    },
+                },
+            },
+            {
+                name: 'relaxed',
+                duration: 15,               // minutes
+                mainLoopThreads: 5,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 1000,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            }
+        ]
+    },
+    {
+        pool: {
+            size: 5,
+            extension: 500,
+            extensionDynamicTime: 120, // seconds
+            port: 10000
+        },
+        slots: [
+            {
+                name: 'regular',
+                duration: 5,               // minutes
+                mainLoopThreads: 300,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'stressed',
+                duration: 5,               // minutes
+                mainLoopThreads: 600,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 5
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 10,
+                        max: 40
+                    },
+                },
+            },
+            {
+                name: 'relaxed',
+                duration: 15,               // minutes
+                mainLoopThreads: 5,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 1000,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            }
+        ]
+    },
+    {
+        pool: {
+            size: 5,
+            extension: 500,
+            extensionDynamicTime: 120, // seconds
+            port: 10000
+        },
+        slots: [
+            {
+                name: 'regular',
+                duration: 5,               // minutes
+                mainLoopThreads: 300,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'stressed',
+                duration: 5,               // minutes
+                mainLoopThreads: 600,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 5
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 10,
+                        max: 40
+                    },
+                },
+            },
+            {
+                name: 'relaxed',
+                duration: 15,               // minutes
+                mainLoopThreads: 5,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 1000,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            }
+        ]
+    },
+
+]
+
+const init = function () {
+    for (let ix = 1; ix < templates.length + 1; ix++) {
+        for (let iy = 0; iy < 10; iy++) {
+            const profileName = 'test_' + ix + '_port_' + iy
+            const profileDescription = 'test: ' + ix + ' using port ' + (10000 + iy)
+
+            let profile = {...templates[ix - 1]}
+            profile.name = profileName
+            profile.description = profileDescription
+            profile.pool.port = 10000 + iy
+
+            profiles.push(profile)
+        }
+    }
+}
+
+module.exports = {
+    profiles: profiles,
+    init: init,
+    params: params
+}

@@ -324,9 +324,10 @@ module.exports = {
                 return
             }
 
-            // can we use dynamic extensions?
+            // can we re-use dynamic extensions?
             if (that.poolOptions.extensions.dynamicMode.retainTime > 0) {
                 const sessionsAvailable = that.sessions.filter(session => session.inUse === false && session.isExtension === true && session.isExtensionDynamic === true)
+
                 if (sessionsAvailable.length > 0) {
                     // reuse extension
                     sessionsAvailable[0].timestamp = Date.now()

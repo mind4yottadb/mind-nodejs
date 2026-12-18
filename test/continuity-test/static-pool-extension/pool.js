@@ -13,10 +13,10 @@
 const mind = require("../../../js")
 
 module.exports = {
-    init: async function (maxSize = 10, extension = 0, poolOptions = {}) {
+    init: async function (port = 10000, maxSize = 10, extension = 0, poolOptions = {}) {
         const pool = new mind.staticPool(maxSize, extension, poolOptions)
 
-        await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+        await pool.create('127.0.0.1', port, 'admin', 'admin', {})
 
         module.exports.pool = pool
     },

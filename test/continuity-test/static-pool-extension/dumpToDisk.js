@@ -108,7 +108,7 @@ module.exports = {
             }
         })
 
-        prevSessions = status.stats.sessionsCreatedOk
+        prevSessions = status.stats.sessionsDone + status.stats.extendsDynamicDone
 
         // write data
         fs.appendFileSync(this.filename, recordData + '\n')

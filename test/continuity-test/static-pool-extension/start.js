@@ -135,7 +135,7 @@ const start = async (profile) => {
 
     console.log('\nSteps:', utils.params.slots.length)
     utils.params.slots.forEach((slot, ix) => {
-        console.log('Step ' + (ix + 1) + ": " + slot.name.padEnd(25) + '\tDuration: ' + slot.duration + ' minutes: ')
+        console.log('Step ' + (ix + 1) + ": " + slot.name.padEnd(20) + '\tDuration: ' + slot.duration + ' minutes ')
         //console.log()
     })
     console.log()

@@ -219,7 +219,8 @@ const _singleShot = async function (params = {}) {
     // loop here for the total duration of the slot
     let minutesCounter = 0
 
-    console.log('Executing slot: ' + params.name)
+    console.log('Executing slot: ' + params.name + ' using:')
+    console.dir(params)
     while (minutesCounter < params.duration) {
         for (let i = 0; i < params.mainLoopThreads; i++) {
             const session = new Session()

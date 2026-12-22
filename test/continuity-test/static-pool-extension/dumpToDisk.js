@@ -61,7 +61,7 @@ module.exports = {
         const now = new Date()
         const datetime = now.toISOString().replaceAll(':', '-')
         this.filename += utils.params.dumpToDisk.filename + utils.params.name + '_' + datetime + '.' + utils.params.dumpToDisk.extension
-        this.reportFilename += utils.params.dumpToDisk.filename + '_' + utils.params.name + '_report_' + Date.now() + '.txt'
+        this.reportFilename += utils.params.dumpToDisk.filename + '_' + utils.params.name + '_report_' + datetime + '.txt'
 
         let recordData = ''
 
@@ -108,7 +108,7 @@ module.exports = {
             }
         })
 
-        prevSessions = status.stats.sessionsCreatedOk
+        prevSessions = status.stats.sessionsDone + status.stats.extendsDynamicDone
 
         // write data
         fs.appendFileSync(this.filename, recordData + '\n')

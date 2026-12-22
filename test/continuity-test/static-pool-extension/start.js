@@ -131,12 +131,10 @@ const start = async (profile) => {
         console.log('Filename: ', dump.filename)
     }
 
-    console.log('Steps:', utils.params.slots.length)
+    console.log('\nSteps:', utils.params.slots.length)
     utils.params.slots.forEach((slot, ix) => {
-        console.log('***********************')
-        console.log('Step ' + (ix + 1) + ": " + slot.name)
-        console.log('Duration: ' + slot.duration + ' minutes: ')
-        console.log()
+        console.log('Step ' + (ix + 1) + ": " + slot.name.padEnd(25) + '\tDuration: ' + slot.duration + ' minutes: ')
+        //console.log()
     })
     console.log()
 

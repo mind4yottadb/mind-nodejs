@@ -15,6 +15,7 @@ const Session = require('./session')
 const utils = require('./utils')
 const {formatNumber} = require('../../../js/utils')
 const dump = require('./dumpToDisk')
+const profiles = require('./profiles')
 
 const process = require('process')
 const {dumpRecord} = require("./dumpToDisk");
@@ -53,18 +54,75 @@ process.on('SIGINT', () => {
     console.log('\nStatus:')
     console.dir(status, {depth: 20})
 
+    dump.dumpReport(JSON.stringify(status, null, 2))
+
     process.exit(0)
 })
 
-const start = async (params = {}) => {
-    // merge incoming params
-    utils.params = {...utils.params, ...params}
+const start = async (profile) => {
+    // profile can be either a string or a number
+    // The number is the index in the profiles array
+    // The string is the profile name
+
+    profiles.init()
+
+    if (typeof profile === 'undefined') {
+        console.error('provide profile name, index or --list-profiles...')
+        console.log()
+        process.exit(1)
+
+    } else {
+        const numTest = parseInt(profile)
+        if (!isNaN(numTest)) {
+            profile = numTest
+
+        } else if (typeof profile !== 'string' && typeof profile !== 'number') {
+            console.error('Profile parameter has wrong datatype')
+            console.log()
+            process.exit(1)
+        }
+
+        if (typeof profile === 'number') {
+            if (profile > profiles.profiles.length - 1) {
+                console.error('Profile index not valid')
+                console.log()
+                process.exit(1)
+
+            } else {
+                utils.params = profiles.profiles[profile]
+            }
+        } else {
+            if (profile === '--list-profiles') {
+                profiles.profiles.forEach((profile) => {
+                    console.log(profile.name + '\t' + profile.description)
+                })
+
+                console.log()
+                process.exit(0)
+            }
+
+            const pro = profiles.profiles.findIndex((p) => p.name === profile)
+            if (pro === -1) {
+                console.error('Profile name not found')
+                console.log()
+                process.exit(1)
+
+            } else {
+                utils.params = profiles.profiles[pro]
+            }
+        }
+    }
+
+    Object.assign(utils.params, profiles.params)
 
     // setup the disk dumping if needed
     if (utils.params.dumpToDisk.enabled === true) dump.init()
 
     // display splash screen
     const now = new Date()
+    console.log('Using profile: \nName:\t\t' + utils.params.name)
+    console.log('Description:\t' + utils.params.description)
+    console.log()
     console.log(now.toDateString(), '', now.toTimeString())
     console.log('Dump to screen: ', utils.params.dumpTotals)
     console.log('Dump to disk: ', utils.params.dumpToDisk.enabled)
@@ -72,18 +130,17 @@ const start = async (params = {}) => {
         // display filename
         console.log('Filename: ', dump.filename)
     }
-    console.log('Steps:', utils.params.slots.length)
+
+    console.log('\nSteps:', utils.params.slots.length)
     utils.params.slots.forEach((slot, ix) => {
-        console.log('***********************')
-        console.log('Step ' + (ix + 1) + ": " + slot.name)
-        console.log('Duration: ' + slot.duration + ' minutes: ')
-        console.log()
+        console.log('Step ' + (ix + 1) + ": " + slot.name.padEnd(25) + '\tDuration: ' + slot.duration + ' minutes: ')
+        //console.log()
     })
     console.log()
 
     // initialize the pool
     console.log('Pool init...')
-    await pool.init(utils.params.pool.size, utils.params.pool.extension, {
+    await pool.init(utils.params.pool.port, utils.params.pool.size, utils.params.pool.extension, {
         extensions: {
             dynamicMode: {
                 retainTime: utils.params.pool.extensionDynamicTime
@@ -179,6 +236,6 @@ const _singleShot = async function (params = {}) {
     console.log('*****************************\n')
 }
 
-start({})
+start(process.argv[2])
 
 module.exports.start = start

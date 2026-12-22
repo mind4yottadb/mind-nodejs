@@ -595,7 +595,8 @@ const init = function () {
             const profileName = 'test_' + ix + '_port_' + iy
             const profileDescription = 'test: ' + ix + ' using port ' + (10000 + iy)
 
-            let profile = {...templates[ix - 1]}
+            let profile = JSON.parse(JSON.stringify(templates[ix - 1]))
+
             profile.name = profileName
             profile.description = profileDescription
             profile.pool.port = 10000 + iy

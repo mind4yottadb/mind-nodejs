@@ -102,6 +102,7 @@ const start = async (profile) => {
             }
 
             const pro = profiles.profiles.findIndex((p) => p.name === profile)
+
             if (pro === -1) {
                 console.error('Profile name not found')
                 console.log()
@@ -130,6 +131,7 @@ const start = async (profile) => {
         // display filename
         console.log('Filename: ', dump.filename)
     }
+    console.log('Port:', utils.params.pool.port)
 
     console.log('\nSteps:', utils.params.slots.length)
     utils.params.slots.forEach((slot, ix) => {

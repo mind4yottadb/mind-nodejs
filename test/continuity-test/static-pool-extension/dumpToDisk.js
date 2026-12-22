@@ -103,7 +103,7 @@ module.exports = {
                     recordData += status.stats.extendsDynamicDone + ','
                     break
                 case 6:
-                    recordData += (status.stats.sessionsDone + status.stats.extendsDynamicDone) - prevSessions + ','
+                    recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSessions) / (60 * utils.params.dumpTotalsDelay)) + ','
                     break
             }
         })

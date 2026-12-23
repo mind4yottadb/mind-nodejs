@@ -21,7 +21,7 @@ const params = {
         format: 'csv',
         dir: 'c:/Windows/Temp/mind/',
         filename: 'mind-',
-        extension: 'dat'
+        extension: 'csv'
     },
     dumpTotalsDelay: 1,         // in minutes
 }
@@ -41,7 +41,7 @@ const templates = [
                 mainLoopThreads: 10,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 1500,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -119,13 +119,13 @@ const templates = [
             {
                 name: 'late morning',
                 duration: 60,               // minutes
-                mainLoopThreads: 350,
+                mainLoopThreads: 400,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 75,          // ms
                     bustsSize: {
-                        min: 20,
-                        max: 80
+                        min: 40,
+                        max: 120
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -135,7 +135,7 @@ const templates = [
                 burst: {
                     commandsSize: {
                         min: 3,
-                        max: 7
+                        max: 10
                     },
                     separation: {           // in ms.
                         min: 30,
@@ -149,20 +149,20 @@ const templates = [
                 mainLoopThreads: 600,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 50,          // ms
                     bustsSize: {
-                        min: 20,
-                        max: 80
+                        min: 40,
+                        max: 90
                     },
                     distance: {             // is seconds
                         min: 2,
-                        max: 8
+                        max: 6
                     }
                 },
                 burst: {
                     commandsSize: {
                         min: 3,
-                        max: 7
+                        max: 10
                     },
                     separation: {           // in ms.
                         min: 30,
@@ -179,7 +179,7 @@ const templates = [
                     initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -203,10 +203,10 @@ const templates = [
                 mainLoopThreads: 150,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 250,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -232,8 +232,8 @@ const templates = [
                 session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 20,
-                        max: 80
+                        min: 40,
+                        max: 90
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -260,7 +260,7 @@ const templates = [
                     initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -284,10 +284,10 @@ const templates = [
                 mainLoopThreads: 70,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 75,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -309,9 +309,9 @@ const templates = [
     },
     {
         pool: {
-            size: 2,
+            size: 5,
             extension: 500,
-            extensionDynamicTime: 240, // seconds
+            extensionDynamicTime: 600, // seconds
             port: 10000
         },
         slots: [
@@ -321,7 +321,7 @@ const templates = [
                 mainLoopThreads: 10,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 1500,          // ms
                     bustsSize: {
                         min: 20,
                         max: 80
@@ -399,13 +399,13 @@ const templates = [
             {
                 name: 'late morning',
                 duration: 60,               // minutes
-                mainLoopThreads: 350,
+                mainLoopThreads: 400,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 75,          // ms
                     bustsSize: {
-                        min: 20,
-                        max: 80
+                        min: 40,
+                        max: 120
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -415,7 +415,7 @@ const templates = [
                 burst: {
                     commandsSize: {
                         min: 3,
-                        max: 7
+                        max: 10
                     },
                     separation: {           // in ms.
                         min: 30,
@@ -429,20 +429,20 @@ const templates = [
                 mainLoopThreads: 600,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 50,          // ms
                     bustsSize: {
-                        min: 20,
-                        max: 80
+                        min: 40,
+                        max: 90
                     },
                     distance: {             // is seconds
                         min: 2,
-                        max: 8
+                        max: 6
                     }
                 },
                 burst: {
                     commandsSize: {
                         min: 3,
-                        max: 7
+                        max: 10
                     },
                     separation: {           // in ms.
                         min: 30,
@@ -459,7 +459,7 @@ const templates = [
                     initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -483,10 +483,10 @@ const templates = [
                 mainLoopThreads: 150,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 250,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -512,8 +512,8 @@ const templates = [
                 session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 20,
-                        max: 80
+                        min: 40,
+                        max: 90
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -540,7 +540,7 @@ const templates = [
                     initDelay: 150,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -564,10 +564,10 @@ const templates = [
                 mainLoopThreads: 70,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 75,          // ms
                     bustsSize: {
                         min: 20,
-                        max: 80
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -589,287 +589,7 @@ const templates = [
     },
     {
         pool: {
-            size: 2,
-            extension: 500,
-            extensionDynamicTime: 240, // seconds
-            port: 10000
-        },
-        slots: [
-            {
-                name: 'night',
-                duration: 180,               // minutes
-                mainLoopThreads: 10,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 10
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'early morning',
-                duration: 60,               // minutes
-                mainLoopThreads: 70,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 5
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 10
-                    },
-                    separation: {           // in ms.
-                        min: 10,
-                        max: 40
-                    },
-                },
-            },
-            {
-                name: 'morning',
-                duration: 60,               // minutes
-                mainLoopThreads: 150,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'late morning',
-                duration: 60,               // minutes
-                mainLoopThreads: 350,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'lunch time',
-                duration: 120,               // minutes
-                mainLoopThreads: 600,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'after lunch',
-                duration: 60,               // minutes
-                mainLoopThreads: 350,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'noon',
-                duration: 60,               // minutes
-                mainLoopThreads: 150,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'late noon',
-                duration: 30,               // minutes
-                mainLoopThreads: 400,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'evening',
-                duration: 60,               // minutes
-                mainLoopThreads: 150,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-            {
-                name: 'late evening',
-                duration: 60,               // minutes
-                mainLoopThreads: 70,
-                mainLoopDelay: 1,           // minutes
-                session: {
-                    initDelay: 150,          // ms
-                    bustsSize: {
-                        min: 5,
-                        max: 10
-                    },
-                    distance: {             // is seconds
-                        min: 2,
-                        max: 8
-                    }
-                },
-                burst: {
-                    commandsSize: {
-                        min: 3,
-                        max: 7
-                    },
-                    separation: {           // in ms.
-                        min: 30,
-                        max: 60
-                    },
-                },
-            },
-        ]
-    },
-    {
-        pool: {
-            size: 2,
+            size: 50,
             extension: 500,
             extensionDynamicTime: 120, // seconds
             port: 10000
@@ -881,10 +601,10 @@ const templates = [
                 mainLoopThreads: 10,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 1500,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 20,
+                        max: 80
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -910,8 +630,8 @@ const templates = [
                 session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 20,
+                        max: 80
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -937,8 +657,8 @@ const templates = [
                 session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 20,
+                        max: 80
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -959,13 +679,13 @@ const templates = [
             {
                 name: 'late morning',
                 duration: 60,               // minutes
-                mainLoopThreads: 350,
+                mainLoopThreads: 400,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 75,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 40,
+                        max: 120
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -975,7 +695,7 @@ const templates = [
                 burst: {
                     commandsSize: {
                         min: 3,
-                        max: 7
+                        max: 10
                     },
                     separation: {           // in ms.
                         min: 30,
@@ -989,20 +709,20 @@ const templates = [
                 mainLoopThreads: 600,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 50,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 40,
+                        max: 90
                     },
                     distance: {             // is seconds
                         min: 2,
-                        max: 8
+                        max: 6
                     }
                 },
                 burst: {
                     commandsSize: {
                         min: 3,
-                        max: 7
+                        max: 10
                     },
                     separation: {           // in ms.
                         min: 30,
@@ -1018,8 +738,8 @@ const templates = [
                 session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 20,
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -1043,10 +763,10 @@ const templates = [
                 mainLoopThreads: 150,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 150,          // ms
+                    initDelay: 250,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 20,
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -1072,8 +792,8 @@ const templates = [
                 session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 40,
+                        max: 90
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -1099,8 +819,8 @@ const templates = [
                 session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 5,
-                        max: 10
+                        min: 20,
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,
@@ -1124,10 +844,290 @@ const templates = [
                 mainLoopThreads: 70,
                 mainLoopDelay: 1,           // minutes
                 session: {
+                    initDelay: 75,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 50
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+        ]
+    },
+    {
+        pool: {
+            size: 50,
+            extension: 500,
+            extensionDynamicTime: 600, // seconds
+            port: 10000
+        },
+        slots: [
+            {
+                name: 'night',
+                duration: 180,               // minutes
+                mainLoopThreads: 10,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 1500,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'early morning',
+                duration: 60,               // minutes
+                mainLoopThreads: 70,
+                mainLoopDelay: 1,           // minutes
+                session: {
                     initDelay: 150,          // ms
                     bustsSize: {
-                        min: 5,
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 5
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
                         max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 10,
+                        max: 40
+                    },
+                },
+            },
+            {
+                name: 'morning',
+                duration: 60,               // minutes
+                mainLoopThreads: 150,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 80
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'late morning',
+                duration: 60,               // minutes
+                mainLoopThreads: 400,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 75,          // ms
+                    bustsSize: {
+                        min: 40,
+                        max: 120
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'lunch time',
+                duration: 120,               // minutes
+                mainLoopThreads: 600,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 50,          // ms
+                    bustsSize: {
+                        min: 40,
+                        max: 90
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 6
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 10
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'after lunch',
+                duration: 60,               // minutes
+                mainLoopThreads: 350,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 50
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'noon',
+                duration: 60,               // minutes
+                mainLoopThreads: 150,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 250,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 50
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'late noon',
+                duration: 30,               // minutes
+                mainLoopThreads: 400,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 40,
+                        max: 90
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'evening',
+                duration: 60,               // minutes
+                mainLoopThreads: 150,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 150,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 50
+                    },
+                    distance: {             // is seconds
+                        min: 2,
+                        max: 8
+                    }
+                },
+                burst: {
+                    commandsSize: {
+                        min: 3,
+                        max: 7
+                    },
+                    separation: {           // in ms.
+                        min: 30,
+                        max: 60
+                    },
+                },
+            },
+            {
+                name: 'late evening',
+                duration: 60,               // minutes
+                mainLoopThreads: 70,
+                mainLoopDelay: 1,           // minutes
+                session: {
+                    initDelay: 75,          // ms
+                    bustsSize: {
+                        min: 20,
+                        max: 50
                     },
                     distance: {             // is seconds
                         min: 2,

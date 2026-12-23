@@ -43,7 +43,7 @@ const fields = [
         value: ''
     },
     {
-        name: 'Delta sessions',
+        name: 'Sessions / sec',
         value: ''
     },
 ]
@@ -85,25 +85,32 @@ module.exports = {
         fields.forEach((field, ix) => {
             switch (ix) {
                 case 0:
+                    // timestamp
                     recordData += Date.now() + ','
                     break
                 case 1:
+                    // name
                     recordData += slot.name + ','
                     break
                 case 2:
+                    // Total processes
                     recordData += status.sessionsTotal + ','
                     break
                 case 3:
+                    // Extended processes
                     recordData += status.sessionsTotal - status.size + ','
                     break
                 case 4:
+                    // All sessions
                     recordData += (status.stats.sessionsDone + status.stats.extendsDynamicDone) + ','
                     break
                 case 5:
+                    // Extensions only
                     recordData += status.stats.extendsDynamicDone + ','
                     break
                 case 6:
-                    recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSessions) / (60 * utils.params.dumpTotalsDelay)) + ','
+                    // Sessions / sec
+                    recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSessions) / (60 * utils.params.dumpTotalsDelay)).toFixed(0) + ','
                     break
             }
         })

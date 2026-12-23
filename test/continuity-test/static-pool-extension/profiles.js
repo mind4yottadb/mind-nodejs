@@ -21,7 +21,7 @@ const params = {
         format: 'csv',
         dir: 'c:/Windows/Temp/mind/',
         filename: 'mind-',
-        extension: 'dat'
+        extension: 'csv'
     },
     dumpTotalsDelay: 1,         // in minutes
 }

@@ -110,7 +110,7 @@ module.exports = {
                     break
                 case 6:
                     // Sessions / sec
-                    recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSessions) / (60 * utils.params.dumpTotalsDelay)) + ','
+                    recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSessions) / (60 * utils.params.dumpTotalsDelay)).toFixed(0) + ','
                     break
             }
         })

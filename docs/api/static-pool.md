@@ -44,6 +44,8 @@ This class gives you full access to the static pool.
   - [setErrorDump()](api/static-pool/devOps/pool.setErrorDump.md)
   - [setIdleTimeout()](api/static-pool/devOps/pool.setIdleTimeout.md)
   - [resetSettings()](api/static-pool/devOps/pool.resetSettings.md)
+  - [addProcessToPool (guid, pid)](api/staticPool/devOps/addProcessToPool.md)
+  - [removeProcessFromPool (guid, pid)](api/staticPool/devOps/removeProcessFromPool.md)
 
 ### Properties:
 

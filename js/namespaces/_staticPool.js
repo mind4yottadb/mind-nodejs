@@ -48,13 +48,39 @@ class _staticPool {
         })
     }
 
-    _addProcessToPool = function (GUID, pid) {
+    _addProcessToPool = function (GUID = '', pid = 0) {
         const that = this
         const RESP3 = that.objRoot.RESP3
 
         return new Promise(function (resolve, reject) {
             if (that.objRoot.connected === false || that.objRoot.loggedIn === false) {
                 reject(new Error(errors.POOL_NOT_INITIALIZED + 'pool not initialized'))
+
+                return
+            }
+
+            if (typeof GUID !== 'string') {
+                reject(new Error(errors.PARAM_NOT_STRING + 'GUID must be a string'))
+
+                return
+            }
+
+            if (GUID === '') {
+                reject(new Error(errors.PARAM_MISSING + 'GUID not provided'))
+
+                return
+            }
+
+            if (typeof pid !== 'number') {
+                reject(new Error(errors.PARAM_NOT_STRING + 'pid must be a number'))
+
+                return
+            }
+
+            if (pid === 0) {
+                reject(new Error(errors.PARAM_MISSING + 'pid not provided'))
+
+                return
             }
 
             // send command
@@ -85,6 +111,8 @@ class _staticPool {
         return new Promise(function (resolve, reject) {
             if (that.objRoot.connected === false || that.objRoot.loggedIn === false) {
                 reject(new Error(errors.POOL_NOT_INITIALIZED + 'pool not initialized'))
+
+                return
             }
 
             // send command
@@ -115,6 +143,8 @@ class _staticPool {
         return new Promise(function (resolve, reject) {
             if (that.objRoot.connected === false || that.objRoot.loggedIn === false) {
                 reject(new Error(errors.POOL_NOT_INITIALIZED + 'Pool not initialized'))
+
+                return
             }
 
             // send command
@@ -143,6 +173,8 @@ class _staticPool {
         return new Promise(function (resolve, reject) {
             if (that.objRoot.connected === false || that.objRoot.loggedIn === false) {
                 reject(new Error(errors.POOL_NOT_INITIALIZED + 'pool not initialized'))
+
+                return
             }
 
             if (typeof name !== 'string') {
@@ -191,6 +223,8 @@ class _staticPool {
         return new Promise(function (resolve, reject) {
             if (that.objRoot.connected === false || that.objRoot.loggedIn === false) {
                 reject(new Error(errors.POOL_NOT_INITIALIZED + 'Pool not initialized'))
+
+                return
             }
 
             // send command

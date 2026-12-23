@@ -360,6 +360,10 @@ module.exports = {
 
             resetServerStats: async function () {
                 return await staticPool.devOps.resetServerStats(this)
+            },
+
+            addProcessToPool: async function (GUID, pid) {
+                return await staticPool.devOps.addProcessToPool(this, GUID, pid)
             }
         }
 

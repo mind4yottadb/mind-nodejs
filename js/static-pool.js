@@ -875,6 +875,29 @@ module.exports = {
                     reject(err)
                 }
             })
+        },
+
+        addProcessToPool: async function (that, GUID, pid) {
+            return new Promise(async (resolve, reject) => {
+                let session
+
+                try {
+                    session = await that._getDevOpsSession()
+                    await session._staticPool._addProcessToPool(GUID, pid)
+
+                    session.done()
+
+                    resolve()
+
+                } catch (err) {
+                    try {
+                        session.done()
+                    } catch (err) {
+                    }
+
+                    reject(err)
+                }
+            })
         }
     }
 }

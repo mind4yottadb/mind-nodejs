@@ -118,7 +118,10 @@ module.exports = {
         prevSessions = status.stats.sessionsDone + status.stats.extendsDynamicDone
 
         // write data
-        fs.appendFileSync(this.filename, recordData + '\n')
+        try {
+            fs.appendFileSync(this.filename, recordData + '\n')
+        } catch (err) {
+        }
     },
 
     dumpReport: function (report) {

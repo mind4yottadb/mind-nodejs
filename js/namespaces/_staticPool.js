@@ -78,6 +78,36 @@ class _staticPool {
         })
     }
 
+    _removeProcessFromPool = function (GUID, pid) {
+        const that = this
+        const RESP3 = that.objRoot.RESP3
+
+        return new Promise(function (resolve, reject) {
+            if (that.objRoot.connected === false || that.objRoot.loggedIn === false) {
+                reject(new Error(errors.POOL_NOT_INITIALIZED + 'pool not initialized'))
+            }
+
+            // send command
+            const opCode = 'pool.removeProcessFromPool'
+
+            that.writer("*3" + RESP3.CRLF +
+                RESP3.build.blob(opCode) +
+                RESP3.build.blob(GUID) +
+                RESP3.build.blob(pid)
+            );
+
+            that.reader(data => {
+                if (data.charAt(0) === '-') {
+                    reject(new Error(RESP3.parse.simpleError(data)))
+
+                    return
+                }
+
+                resolve()
+            })
+        })
+    }
+
     _getPoolStats = function () {
         const that = this
         const RESP3 = that.objRoot.RESP3

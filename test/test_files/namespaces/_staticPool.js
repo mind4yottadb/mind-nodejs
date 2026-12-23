@@ -58,6 +58,32 @@ describe("_staticPool.", async () => {
         });
     })
 
+    describe("_removeProcessFromPool()", async () => {
+        it("_removeProcessFromPool()", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            console.log(pool.guid)
+
+            await pool.devOps.addProcessToPool(pool.guid, 9999)
+
+            await pool.devOps.removeProcessFromPool(pool.guid, 9999)
+
+            const val = await pool.devOps.getServerStats()
+
+            console.log(val)
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+    })
+
     it("getServerStats(): 2 procs", async function () {
         this.timeout(20000)
 

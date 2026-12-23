@@ -364,6 +364,10 @@ module.exports = {
 
             addProcessToPool: async function (GUID, pid) {
                 return await staticPool.devOps.addProcessToPool(this, GUID, pid)
+            },
+
+            removeProcessFromPool: async function (GUID, pid) {
+                return await staticPool.devOps.removeProcessFromPool(this, GUID, pid)
             }
         }
 

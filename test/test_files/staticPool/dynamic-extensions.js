@@ -194,7 +194,6 @@ describe("Pool static: dynamic extensions", async () => {
 
             const statusAfter = pool.getStatus()
             expect(statusAfter.stats.extendsDynamicRemoved).to.equal(2)
-
         })
 
         it("two ext, longer reuse", async () => {
@@ -230,7 +229,6 @@ describe("Pool static: dynamic extensions", async () => {
 
             const statusAfter = pool.getStatus()
             expect(statusAfter.stats.extendsDynamicRemoved).to.equal(2)
-
         })
     })
 })

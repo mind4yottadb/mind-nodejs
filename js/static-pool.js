@@ -92,10 +92,12 @@ module.exports = {
                     const timestamp = Date.now()
                     buffer.forEach(session => {
                         if ((timestamp - session.timestamp) / 1000 >= that.poolOptions.extensions.dynamicMode.retainTime) {
-                            // we can delete this
-                            session.isExtensionDynamic = false
-                            session.session.done()
-                            that.stats.extendsDynamicRemoved++
+                            if (typeof session.session.process.pid === "number") {
+                                // we can delete this
+                                session.session.done()
+                                session.session.cleanupAndUpdate()
+                                session.session.disconnect()
+                            }
                         }
                     })
 
@@ -398,6 +400,7 @@ module.exports = {
                 const sessionsInUse = that.sessions.filter(session => session.inUse === true && session.isExtension === true)
                 if (sessionsInUse.length > that.stats.extendsPeak) that.stats.extendsPeak = sessionsInUse.length
 
+                // add done() function
                 Object.assign(newSession.session, {
                     that: that,
                     newSession: newSession,
@@ -410,6 +413,14 @@ module.exports = {
 
                             that.sessions[ix].session.disconnect()
 
+                            // remove process from server pool
+                            try {
+                                this.that.devOps.removeProcessFromPool(this.that.guid, this.that.sessions[this.ix].session.process.pid)
+
+                            } catch (err) {
+                                throw new Error(errors.GENERAL_ERROR + err.message + ' while removing process from pool')
+                            }
+
                             that.sessions.splice(ix, 1)
 
                             that.extensionInUse--
@@ -420,15 +431,38 @@ module.exports = {
 
                         } else {
                             // release to dynamic extension pool
-                            this.newSession.inUse = false
-                            this.newSession.timestamp = Date.now()
+                            this.newSession.inUse = false               // flag it as free
+                            this.newSession.timestamp = Date.now()      // update timestamp for auto-shutdown
 
                             that.stats.extendsDynamicDone++
                         }
+                    },
+
+                    cleanupAndUpdate: async function () {
+                        const ix = that.sessions.findIndex(session => {
+                            return session.session.session.GUID === this.newSession.session.session.GUID
+                        })
+
+                        // remove process from server pool
+                        try {
+                            this.that.devOps.removeProcessFromPool(this.that.guid, this.that.sessions[ix].session.process.pid)
+
+                        } catch (err) {
+                            throw new Error(errors.GENERAL_ERROR + err.message + ' while removing process from pool')
+                        }
+
+                        this.that.sessions.splice(ix, 1)
+                        that.extensionInUse--
+                        that.stats.extendsRemoved++
+                        that.stats.extendsDynamicRemoved++
+
                     }
                 })
 
                 session.on('disconnect', function () {
+                    if (this.that.sessions[ix].session.isExtensionDynamic === true) {
+                        that.stats.extendsDynamicRemoved++
+                    }
                     this.that.sessions.splice(this.ix, 1)
                     that.stats.remoteDisconnects++
                     that.extensionInUse--
@@ -440,6 +474,14 @@ module.exports = {
                 that.extensionInUse++
 
                 resolve(newSession.session)
+
+                // add process to server pool
+                try {
+                    that.devOps.addProcessToPool(that.guid, newSession.session.process.pid)
+
+                } catch (err) {
+                    throw new Error(errors.GENERAL_ERROR + err.message + ' while adding process to pool')
+                }
 
                 return
             }
@@ -608,8 +650,8 @@ module.exports = {
             sessionsExtendedInUse: sessionsExtended.length,
             sessionsInUse: sessionsInUse.length,
             stats: formatNumbers === false
-                ? that.stats
-                : {
+                   ? that.stats
+                   : {
                     sessionsCreatedOk: utils.formatNumber(that.stats.sessionsCreatedOk),
                     sessionsCreatedInError: utils.formatNumber(that.stats.sessionsCreatedInError),
                     sessionsPeak: utils.formatNumber(that.stats.sessionsPeak),
@@ -661,7 +703,24 @@ module.exports = {
             }
 
             if (that.sessionInUse === true) {
-                throw new Error(errors.POOL_DEVOPS_SESSION_IN_USE + 'devOps session inUse')
+                if (timeout === 0) {
+                    throw new Error(errors.POOL_DEVOPS_SESSION_IN_USE + 'devOps session inUse')
+
+                } else {
+                    const startTime = Date.now()
+
+                    while ((Date.now() - startTime) < timeout) {
+                        if (that.sessionInUse === false) {
+                            break
+                        }
+
+                        await utils.sleep(50)
+                    }
+
+                    if (that.sessionInUse === true) {
+                        throw new Error(errors.POOL_DEVOPS_SESSION_IN_USE + 'timeout expired while getting a devOps session')
+                    }
+                }
             }
 
             that.sessionInUse = true
@@ -676,7 +735,7 @@ module.exports = {
 
             let session
             try {
-                session = await that._getDevOpsSession()
+                session = await that._getDevOpsSession(10000)
                 const res = await session._staticPool._getPoolStats()
 
                 session.done()
@@ -698,7 +757,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('logLevel', logLevel)
 
                     session.done()
@@ -721,7 +780,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('dumpResponse', value)
 
                     session.done()
@@ -744,7 +803,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('dumpRequest', value)
 
                     session.done()
@@ -767,7 +826,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('stats', value)
 
                     session.done()
@@ -790,7 +849,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('errorDump', value)
 
                     session.done()
@@ -813,7 +872,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('idleTimeout', timeout)
 
                     session.done()
@@ -836,7 +895,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('RESET_SETTINGS', 0)
 
                     session.done()
@@ -859,7 +918,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._changeServerSetting('RESET_SERVER_STATS', 0)
 
                     session.done()
@@ -882,7 +941,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._addProcessToPool(GUID, pid)
 
                     session.done()
@@ -905,7 +964,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession()
+                    session = await that._getDevOpsSession(10000)
                     await session._staticPool._removeProcessFromPool(GUID, pid)
 
                     session.done()

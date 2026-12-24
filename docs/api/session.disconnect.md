@@ -28,7 +28,7 @@
 
 Terminates the TCP connection with the server, meaning you can NOT execute any command anymore.
 
-If you were using variables in your session, everything will be lost.
+If you were using variables in your M server session, they will be lost.
 
 ---
 

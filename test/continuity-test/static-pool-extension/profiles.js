@@ -1153,7 +1153,7 @@ const init = function () {
     for (let ix = 1; ix < templates.length + 1; ix++) {
         for (let iy = 0; iy < 10; iy++) {
             const profileName = 'test_' + ix + '_port_' + iy
-            const profileDescription = 'test: ' + ix + ' using port ' + (10000 + iy)
+            const profileDescription = 'test: ' + ix + ' using port: ' + (10000 + iy)
 
             let profile = JSON.parse(JSON.stringify(templates[ix - 1]))
 

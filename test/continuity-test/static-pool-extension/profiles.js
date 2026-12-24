@@ -31,7 +31,7 @@ const templates = [
         pool: {
             size: 5,
             extension: 500,
-            extensionDynamicTime: 120, // seconds
+            extensionDynamicTime: 60 * 2, // seconds
             port: 10000
         },
         slots: [
@@ -92,7 +92,7 @@ const templates = [
             {
                 name: 'morning',
                 duration: 60,               // minutes
-                mainLoopThreads: 150,
+                mainLoopThreads: 200,
                 mainLoopDelay: 1,           // minutes
                 session: {
                     initDelay: 150,          // ms
@@ -149,7 +149,7 @@ const templates = [
                 mainLoopThreads: 600,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 30,          // ms
                     bustsSize: {
                         min: 40,
                         max: 90
@@ -311,7 +311,7 @@ const templates = [
         pool: {
             size: 5,
             extension: 500,
-            extensionDynamicTime: 600, // seconds
+            extensionDynamicTime: 60 * 10, // seconds
             port: 10000
         },
         slots: [
@@ -372,7 +372,7 @@ const templates = [
             {
                 name: 'morning',
                 duration: 60,               // minutes
-                mainLoopThreads: 150,
+                mainLoopThreads: 200,
                 mainLoopDelay: 1,           // minutes
                 session: {
                     initDelay: 150,          // ms
@@ -429,7 +429,7 @@ const templates = [
                 mainLoopThreads: 600,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 30,          // ms
                     bustsSize: {
                         min: 40,
                         max: 90
@@ -589,9 +589,9 @@ const templates = [
     },
     {
         pool: {
-            size: 50,
+            size: 5,
             extension: 500,
-            extensionDynamicTime: 120, // seconds
+            extensionDynamicTime: 60 * 20, // seconds
             port: 10000
         },
         slots: [
@@ -652,7 +652,7 @@ const templates = [
             {
                 name: 'morning',
                 duration: 60,               // minutes
-                mainLoopThreads: 150,
+                mainLoopThreads: 200,
                 mainLoopDelay: 1,           // minutes
                 session: {
                     initDelay: 150,          // ms
@@ -709,7 +709,7 @@ const templates = [
                 mainLoopThreads: 600,
                 mainLoopDelay: 1,           // minutes
                 session: {
-                    initDelay: 50,          // ms
+                    initDelay: 300,          // ms
                     bustsSize: {
                         min: 40,
                         max: 90
@@ -869,9 +869,9 @@ const templates = [
     },
     {
         pool: {
-            size: 50,
+            size: 5,
             extension: 500,
-            extensionDynamicTime: 600, // seconds
+            extensionDynamicTime: 60 * 30, // seconds
             port: 10000
         },
         slots: [
@@ -1153,7 +1153,7 @@ const init = function () {
     for (let ix = 1; ix < templates.length + 1; ix++) {
         for (let iy = 0; iy < 10; iy++) {
             const profileName = 'test_' + ix + '_port_' + iy
-            const profileDescription = 'test: ' + ix + ' using port ' + (10000 + iy)
+            const profileDescription = 'test: ' + ix + ' using port: ' + (10000 + iy)
 
             let profile = JSON.parse(JSON.stringify(templates[ix - 1]))
 

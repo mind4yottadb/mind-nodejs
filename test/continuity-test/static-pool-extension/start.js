@@ -127,6 +127,7 @@ const start = async (profile) => {
     console.log(now.toDateString(), '', now.toTimeString())
     console.log('Dump to screen: ', utils.params.dumpTotals)
     console.log('Dump to disk: ', utils.params.dumpToDisk.enabled)
+    console.log('Retention: ', utils.params.pool.extensionDynamicTime / 60, ' minutes')
     if (utils.params.dumpToDisk.enabled === true) {
         // display filename
         console.log('Filename: ', dump.filename)

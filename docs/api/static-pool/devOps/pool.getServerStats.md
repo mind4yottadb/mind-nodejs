@@ -46,7 +46,7 @@ The following structure is returned:
 | `memory.VmLck`  |  number  | The amount of locked virtual memory (in kilobytes) currently held in physical RAM by a specific process  |
 | `memory.VmPeak` |  number  | The peak virtual memory size (address space) a process has used over its entire lifetime. (in kilobytes) |
 | `memory.VmRss`  |  number  | How much of a process's memory is currently held in physical RAM, reported in kilobytes (kB)             |
-| `memory.VmSize` |  number  | The total amount of virtual address space currently mapped and accessible to a process.                  |
+| `memory.VmSize` |  number  | The total amount of virtual address space currently mapped and accessible to a process.   (kb)           |
 
 > All the `stats` counters can be reset using the `resetServerStats()` method.
 

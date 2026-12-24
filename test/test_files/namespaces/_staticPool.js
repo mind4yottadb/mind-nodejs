@@ -13,6 +13,7 @@
 const {expect} = require("chai");
 const {createYdbInstance, sleep} = require("../../utils.cjs");
 const mindServer = require("../../../js");
+const {METHOD_PARAM_NOT_STRING} = require("../../../js/errors");
 
 describe("_staticPool.", async () => {
     it("_register()", async () => {
@@ -33,6 +34,589 @@ describe("_staticPool.", async () => {
 
         ydb.disconnect()
     });
+
+    describe("_addProcessToPool()", async () => {
+        it("try with missing guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool()
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_MISSING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with number guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(23)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with object guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool({})
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with boolean guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(false)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with null guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(null)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with missing pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(pool.guid)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_MISSING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with string pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(pool.guid, 'test')
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with object pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(pool.guid, {})
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with boolean pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(pool.guid, false)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with null pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(pool.guid, null)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with invalid guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(pool.guid + '***', 23333)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('S_PARAM_HAS_BAD_VALUE,The provided GUID does not belong to a pool')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with valid guid and pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.addProcessToPool(pool.guid, 23333)
+
+                const stats = await pool.devOps.getServerStats()
+
+                expect(stats[stats.length - 1].pid === 23333).to.be.true
+                expect(stats[stats.length - 1].state === 'K').to.be.true
+
+            } catch (err) {
+                expect(1 === 0).to.be.true
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+    })
+
+    describe("_removeProcessFromPool()", async () => {
+        it("try with missing guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool()
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                console.log(err.message)
+                expect(err.message).to.contain('PARAM_MISSING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with number guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(23)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with object guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool({})
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with boolean guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(false)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with null guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(null)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with missing pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(pool.guid)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_MISSING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with string pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(pool.guid, 'test')
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with object pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(pool.guid, {})
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with boolean pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(pool.guid, false)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with null pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(pool.guid, null)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('PARAM_NOT_STRING')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with invalid guid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(pool.guid + '***', 23333)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('S_PARAM_HAS_BAD_VALUE,The provided GUID does not belong to a pool')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("try with invalid pid", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            try {
+                await pool.devOps.removeProcessFromPool(pool.guid, 23333)
+
+                expect(1 === 0).to.be.true
+
+            } catch (err) {
+                expect(err.message).to.contain('S_PARAM_HAS_BAD_VALUE,The provided pid does not belong to the pool')
+            }
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+
+        it("with valid guid and pid()", async () => {
+
+            const ydb = await createYdbInstance()
+            const pool = new mindServer.staticPool(3)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            expect(pool.guid !== '').to.be.true
+
+            await pool.devOps.addProcessToPool(pool.guid, 9999)
+
+            await pool.devOps.removeProcessFromPool(pool.guid, 9999)
+
+            const stats = await pool.devOps.getServerStats()
+
+            expect(stats[stats.length - 1].pid === 23333).to.be.false
+            expect(stats[stats.length - 1].state === 'K').to.be.false
+
+            pool.destroy()
+
+            ydb.disconnect()
+        });
+    })
 
     it("getServerStats(): 2 procs", async function () {
         this.timeout(20000)

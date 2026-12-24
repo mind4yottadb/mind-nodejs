@@ -25,6 +25,8 @@ This namespace gives you access to pool statistics and profiling
 ### Methods:
 
 - [_register(pool)](api/_staticPool/_register.md)
+- [_addProcessToPool (guid, pid)](api/_staticPool/_addProcessToPool.md)
+- [_removeProcessFromPool (guid, pid)](api/_staticPool/_removeProcessFromPool.md)
 - [_getPoolStats()](api/_staticPool/_getPoolStats.md)
 - [_changeServerSettings()](api/_staticPool/_changeServerSettings.md)
 - [_rundown()](api/_staticPool/_rundown.md)

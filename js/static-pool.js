@@ -415,7 +415,7 @@ module.exports = {
 
                             // remove process from server pool
                             try {
-                                this.that.devOps.removeProcessFromPool(this.that.guid, this.that.sessions[this.ix].session.process.pid)
+                                this.that.devOps.removeProcessFromPool(this.that.guid, this.that.sessions[ix].session.process.pid)
 
                             } catch (err) {
                                 throw new Error(errors.GENERAL_ERROR + err.message + ' while removing process from pool')

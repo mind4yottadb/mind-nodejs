@@ -46,6 +46,14 @@ const fields = [
         name: 'Sessions / sec',
         value: ''
     },
+    {
+        name: 'Total VmSize',
+        value: ''
+    },
+    {
+        name: 'Total VmHWM',
+        value: ''
+    },
 ]
 
 module.exports = {
@@ -75,9 +83,19 @@ module.exports = {
         fs.writeFileSync(this.filename, recordData)
     },
 
-    dumpRecord: function (slot) {
+    dumpRecord: async function (slot) {
         // get data
         const status = pool.pool.getStatus()
+        const serverStatus = await pool.pool.devOps.getServerStats()
+        let memoryUsage = 0
+        let memoryUsageHvm = 0
+
+        serverStatus.forEach(status => {
+            if (status.memory) {
+                memoryUsage += status.memory.VmSize
+                memoryUsageHvm += status.memory.VmHWM
+            }
+        })
 
         // build string
         let recordData = ''
@@ -111,6 +129,14 @@ module.exports = {
                 case 6:
                     // Sessions / sec
                     recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSessions) / (60 * utils.params.dumpTotalsDelay)).toFixed(0) + ','
+                    break
+                case 7:
+                    // Total VM
+                    recordData += memoryUsage + ','
+                    break
+                case 8:
+                    // Total physical memory allocated
+                    recordData += memoryUsageHvm + ','
                     break
             }
         })

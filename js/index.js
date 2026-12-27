@@ -286,7 +286,9 @@ module.exports = {
                 dynamicMode: {
                     retainTime: 0,           // if greater than 0, it will reuse the extension. Value is in SECONDS
                 }
-            }
+            },
+            devOpsProcessRetryDelay: 5,     // pool time (in ms.) of the timeout circuitry of _static_pool._getDevOpsProcess()
+            devOpsCallTimeout: 10000,       // timeout (in ms.) of all devOps calls using _static_pool._getDevOpsProcess()
         }
         extensionInUse = 0          // how many extension sessions are currently in use
         sessions = []                 // sessions array

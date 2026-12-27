@@ -722,7 +722,7 @@ module.exports = {
                             break
                         }
 
-                        await utils.sleep(50)
+                        await utils.sleep(5)
                     }
 
                     if (that.sessionInUse === true) {

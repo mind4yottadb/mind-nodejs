@@ -320,8 +320,9 @@ module.exports = {
         }
 
         devOps = {
-            session: {},
-            sessionInUse: false,
+            session: {},                    // the devOps session
+            sessionInUse: false,            // devOp session inUse flag
+            sessions: {},                   // mirror of pool.sessions()
             _getDevOpsSession: function (timeout = 0) {
                 return staticPool.devOps._getDevOpsSession(this, timeout)
             },
@@ -548,6 +549,11 @@ module.exports = {
                     configurable: true
                 },
 
+                sessions: {
+                    enumerable: false,
+                    configurable: true
+                },
+
                 ERROR_DUMP_NONE: {
                     value: 0,
                     enumerable: true,
@@ -647,6 +653,8 @@ module.exports = {
                 },
 
             })
+
+            this.devOps.sessions = this.sessions
         }
 
         create = async function (host, port, username, password, options = {}) {

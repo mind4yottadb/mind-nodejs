@@ -29,7 +29,8 @@ module.exports = {
                         session: session,
                         inUse: false,
                         isExtension: false,
-                        isExtensionDynamic: false
+                        isExtensionDynamic: false,
+                        callsCounter: 0
                     })
 
                     session.on('disconnect', function () {
@@ -321,6 +322,8 @@ module.exports = {
 
                 that.hidePropsInObject(that.sessions[freeSlotIx])
 
+                that.sessions[freeSlotIx].callsCounter++
+
                 resolve(that.sessions[freeSlotIx].session)
 
                 return
@@ -336,6 +339,8 @@ module.exports = {
                     sessionsAvailable[0].inUse = true
 
                     that.stats.extendsDynamicReused++
+
+                    sessionsAvailable[0].callsCounter++
 
                     resolve(sessionsAvailable[0].session)
 
@@ -389,7 +394,8 @@ module.exports = {
                     inUse: true,
                     isExtension: true,
                     isExtensionDynamic: that.poolOptions.extensions.dynamicMode.retainTime !== 0,
-                    timestamp: that.poolOptions.extensions.dynamicMode.retainTime === 0 ? 0 : Date.now()
+                    timestamp: that.poolOptions.extensions.dynamicMode.retainTime === 0 ? 0 : Date.now(),
+                    callsCounter: 0
                 }
 
                 that.sessions.push(newSession)
@@ -472,6 +478,8 @@ module.exports = {
                 that.hidePropsInObject(newSession)
 
                 that.extensionInUse++
+
+                newSession.callsCounter++
 
                 resolve(newSession.session)
 
@@ -734,9 +742,18 @@ module.exports = {
             }
 
             let session
+
             try {
                 session = await that._getDevOpsSession(10000)
                 const res = await session._staticPool._getPoolStats()
+
+                res.forEach(stats => {
+                    const session = that.sessions.find(poolSession => {
+                        return stats.pid === poolSession.session.process.pid
+                    })
+
+                    stats.callsCounter = session.callsCounter || 0
+                })
 
                 session.done()
 
@@ -746,6 +763,7 @@ module.exports = {
                 try {
                     session.done()
                 } catch (err) {
+                    throw new Error(err.message)
                 }
 
                 throw new Error(err.message)

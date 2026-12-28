@@ -752,7 +752,7 @@ module.exports = {
                         return stats.pid === poolSession.session.process.pid
                     })
 
-                    stats.callsCounter = session.callsCounter || 0
+                    stats.callsCounter = session ? session.callsCounter : 0
                 })
 
                 session.done()

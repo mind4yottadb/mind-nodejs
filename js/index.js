@@ -286,7 +286,9 @@ module.exports = {
                 dynamicMode: {
                     retainTime: 0,           // if greater than 0, it will reuse the extension. Value is in SECONDS
                 }
-            }
+            },
+            devOpsProcessRetryDelay: 5,     // pool time (in ms.) of the timeout circuitry of _static_pool._getDevOpsProcess()
+            devOpsCallTimeout: 10000,       // timeout (in ms.) of all devOps calls using _static_pool._getDevOpsProcess()
         }
         extensionInUse = 0          // how many extension sessions are currently in use
         sessions = []                 // sessions array
@@ -320,8 +322,9 @@ module.exports = {
         }
 
         devOps = {
-            session: {},
-            sessionInUse: false,
+            session: {},                    // the devOps session
+            sessionInUse: false,            // devOp session inUse flag
+            sessions: {},                   // mirror of pool.sessions()
             _getDevOpsSession: function (timeout = 0) {
                 return staticPool.devOps._getDevOpsSession(this, timeout)
             },
@@ -548,6 +551,11 @@ module.exports = {
                     configurable: true
                 },
 
+                sessions: {
+                    enumerable: false,
+                    configurable: true
+                },
+
                 ERROR_DUMP_NONE: {
                     value: 0,
                     enumerable: true,
@@ -647,6 +655,8 @@ module.exports = {
                 },
 
             })
+
+            this.devOps.sessions = this.sessions
         }
 
         create = async function (host, port, username, password, options = {}) {

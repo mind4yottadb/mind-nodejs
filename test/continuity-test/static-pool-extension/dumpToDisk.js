@@ -15,7 +15,13 @@ const fs = require('fs')
 const utils = require('./utils')
 const pool = require('./pool')
 
-let prevSessions = 0
+let prevSession = {
+    sessions: 0,
+    cpu: {
+        uTime: 0,
+        sTime: 0
+    }
+}
 
 const fields = [
     {
@@ -54,6 +60,18 @@ const fields = [
         name: 'Total VmHWM',
         value: ''
     },
+    {
+        name: 'Total CPU ticks',
+        value: ''
+    },
+    {
+        name: 'Total CPU utime ticks',
+        value: ''
+    },
+    {
+        name: 'Total CPU stime ticks',
+        value: ''
+    },
 ]
 
 module.exports = {
@@ -89,11 +107,15 @@ module.exports = {
         const serverStatus = await pool.pool.devOps.getServerStats()
         let memoryUsage = 0
         let memoryUsageHvm = 0
+        let cpuUtime = 0
+        let cpuStime = 0
 
         serverStatus.forEach(status => {
             if (status.memory) {
                 memoryUsage += status.memory.VmSize
                 memoryUsageHvm += status.memory.VmHWM
+                cpuUtime += status.cpu.utime
+                cpuStime += status.cpu.stime
             }
         })
 
@@ -128,7 +150,7 @@ module.exports = {
                     break
                 case 6:
                     // Sessions / sec
-                    recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSessions) / (60 * utils.params.dumpTotalsDelay)).toFixed(0) + ','
+                    recordData += ((status.stats.sessionsDone + status.stats.extendsDynamicDone - prevSession.sessions) / (60 * utils.params.dumpTotalsDelay)).toFixed(0) + ','
                     break
                 case 7:
                     // Total VM
@@ -138,10 +160,24 @@ module.exports = {
                     // Total physical memory allocated
                     recordData += memoryUsageHvm + ','
                     break
+                case 9:
+                    // Total cpu tim
+                    recordData += ((cpuStime + cpuUtime) - (prevSession.cpu.uTime + prevSession.cpu.sTime)) + ','
+                    break
+                case 10:
+                    // Total cpu utime
+                    recordData += (cpuUtime - prevSession.cpu.uTime) + ','
+                    break
+                case 11:
+                    // Total cpu stime
+                    recordData += (cpuStime - prevSession.cpu.sTime) + ','
+                    break
             }
         })
 
-        prevSessions = status.stats.sessionsDone + status.stats.extendsDynamicDone
+        prevSession.sessions = status.stats.sessionsDone + status.stats.extendsDynamicDone
+        prevSession.cpu.uTime = cpuUtime
+        prevSession.cpu.sTime = cpuStime
 
         // write data
         try {

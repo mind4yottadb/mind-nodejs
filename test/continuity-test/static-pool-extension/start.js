@@ -171,6 +171,7 @@ const start = async (profile) => {
 
     let previousSessions = 0
 
+    // set up interval dumper
     if (utils.params.dumpTotals === true || utils.params.dumpToDisk.enabled === true) {
         setInterval(async () => {
             // dump to screen

@@ -179,10 +179,12 @@ module.exports = {
         prevSession.cpu.uTime = cpuUtime
         prevSession.cpu.sTime = cpuStime
 
-        // write data
-        try {
-            fs.appendFileSync(this.filename, recordData + '\n')
-        } catch (err) {
+        if (cpuStime - prevSession.cpu.sTime < 0) {
+            // write data
+            try {
+                fs.appendFileSync(this.filename, recordData + '\n')
+            } catch (err) {
+            }
         }
     },
 

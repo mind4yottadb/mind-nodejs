@@ -179,7 +179,7 @@ module.exports = {
         prevSession.cpu.uTime = cpuUtime
         prevSession.cpu.sTime = cpuStime
 
-        if (cpuStime - prevSession.cpu.sTime < 0) {
+        if (cpuStime - prevSession.cpu.sTime >= 0) {
             // write data
             try {
                 fs.appendFileSync(this.filename, recordData + '\n')

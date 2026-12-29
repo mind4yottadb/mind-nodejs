@@ -303,8 +303,10 @@ describe("_staticPool.", async () => {
 
                 const stats = await pool.devOps.getServerStats()
 
-                expect(stats[stats.length - 1].pid === 23333).to.be.true
-                expect(stats[stats.length - 1].state === 'K').to.be.true
+                const stat = stats.find(lStat => lStat.pid === 23333)
+
+                expect(stat.pid === 23333).to.be.true
+                expect(stat.state === 'K').to.be.true
 
             } catch (err) {
                 expect(1 === 0).to.be.true
@@ -332,7 +334,6 @@ describe("_staticPool.", async () => {
                 expect(1 === 0).to.be.true
 
             } catch (err) {
-                console.log(err.message)
                 expect(err.message).to.contain('PARAM_MISSING')
             }
 
@@ -609,8 +610,9 @@ describe("_staticPool.", async () => {
 
             const stats = await pool.devOps.getServerStats()
 
-            expect(stats[stats.length - 1].pid === 23333).to.be.false
-            expect(stats[stats.length - 1].state === 'K').to.be.false
+            const stat = stats.find(lStat => lStat.pid === 9999)
+
+            expect(stat === undefined).to.be.true
 
             pool.destroy()
 

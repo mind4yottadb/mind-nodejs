@@ -287,8 +287,6 @@ module.exports = {
                     retainTime: 0,           // if greater than 0, it will reuse the extension. Value is in SECONDS
                 }
             },
-            devOpsProcessRetryDelay: 5,     // pool time (in ms.) of the timeout circuitry of _static_pool._getDevOpsProcess()
-            devOpsCallTimeout: 10000,       // timeout (in ms.) of all devOps calls using _static_pool._getDevOpsProcess()
         }
         extensionInUse = 0          // how many extension sessions are currently in use
         sessions = []                 // sessions array
@@ -325,6 +323,9 @@ module.exports = {
             session: {},                    // the devOps session
             sessionInUse: false,            // devOp session inUse flag
             sessions: {},                   // mirror of pool.sessions()
+            devOpsProcessRetryDelay: 5,     // pool time (in ms.) of the timeout circuitry of _static_pool._getDevOpsProcess()
+            devOpsCallTimeout: 10000,       // timeout (in ms.) of all devOps calls using _static_pool._getDevOpsProcess()
+
             _getDevOpsSession: function (timeout = 0) {
                 return staticPool.devOps._getDevOpsSession(this, timeout)
             },
@@ -473,6 +474,30 @@ module.exports = {
                             this.poolOptions.extensions.dynamicMode.retainTime = options.extensions.dynamicMode.retainTime
                         }
                     }
+                }
+
+                if (options.devOpsProcessRetryDelay) {
+                    if (typeof (options.devOpsProcessRetryDelay) !== 'number') {
+                        throw new Error(errors.PARAM_NOT_NUMBER + 'devOpsProcessRetryDelay must be a number')
+                    }
+
+                    if (options.devOpsProcessRetryDelay < 2 || options.devOpsProcessRetryDelay > 100) {
+                        throw new Error(errors.PARAM_BAD_VALUE + 'devOpsProcessRetryDelay must be >= 2 and < 100')
+                    }
+
+                    this.devOps.devOpsProcessRetryDelay = options.devOpsProcessRetryDelay
+                }
+
+                if (options.devOpsCallTimeout) {
+                    if (typeof (options.devOpsCallTimeout) !== 'number') {
+                        throw new Error(errors.PARAM_NOT_NUMBER + 'devOpsCallTimeout must be a number')
+                    }
+
+                    if (options.devOpsCallTimeout < 5 || options.devOpsCallTimeout > 100000) {
+                        throw new Error(errors.PARAM_BAD_VALUE + 'devOpsCallTimeout must be >= 5 and < 100000')
+                    }
+
+                    this.devOps.devOpsCallTimeout = options.devOpsCallTimeout
                 }
             }
 

@@ -722,7 +722,8 @@ module.exports = {
                             break
                         }
 
-                        await utils.sleep(5)
+                        await utils.sleep(that.devOpsProcessRetryDelay)
+                        // devOpsProcessRetryDelay
                     }
 
                     if (that.sessionInUse === true) {
@@ -744,7 +745,7 @@ module.exports = {
             let session
 
             try {
-                session = await that._getDevOpsSession(10000)
+                session = await that._getDevOpsSession(that.devOpsCallTimeout)
                 const res = await session._staticPool._getPoolStats()
 
                 res.forEach(stats => {
@@ -775,7 +776,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('logLevel', logLevel)
 
                     session.done()
@@ -798,7 +799,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('dumpResponse', value)
 
                     session.done()
@@ -821,7 +822,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('dumpRequest', value)
 
                     session.done()
@@ -844,7 +845,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('stats', value)
 
                     session.done()
@@ -867,7 +868,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('errorDump', value)
 
                     session.done()
@@ -890,7 +891,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('idleTimeout', timeout)
 
                     session.done()
@@ -913,7 +914,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('RESET_SETTINGS', 0)
 
                     session.done()
@@ -936,7 +937,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._changeServerSetting('RESET_SERVER_STATS', 0)
 
                     session.done()
@@ -959,7 +960,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._addProcessToPool(GUID, pid)
 
                     session.done()
@@ -982,7 +983,7 @@ module.exports = {
                 let session
 
                 try {
-                    session = await that._getDevOpsSession(10000)
+                    session = await that._getDevOpsSession(that.devOpsCallTimeout)
                     await session._staticPool._removeProcessFromPool(GUID, pid)
 
                     session.done()

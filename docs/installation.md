@@ -23,19 +23,19 @@ From the root of your repo simply type: ``npm install mind-client-js`` and it wi
 You can now start using it right away, by simply referencing it:
 
 ````js
-import mind-client-js from 'mind-client-js'
+import mind from 'mind-client-js'
 ````
 
 or
 
 ````js
-const mind-client-js = require('mind-client-js')
+const mind = require('mind-client-js')
 ````
 
 and then instancing the driver as single session...
 
 ````js
-const mind = new mind-client-js
+const mind = new mind.session
 
 ````
 
@@ -45,7 +45,7 @@ or multiple sessions that can execute in parallel...
 const mySessions = []
 
 for (let ix = 0; ix < 16; ix++) {
-    mySessions.push(new mind-client-js)
+    mySessions.push(new mind.session)
 }
 
 ````

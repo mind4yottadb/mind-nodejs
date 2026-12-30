@@ -161,7 +161,7 @@ module.exports = {
                     recordData += memoryUsageHvm + ','
                     break
                 case 9:
-                    // Total cpu tim
+                    // Total cpu time
                     recordData += ((cpuStime + cpuUtime) - (prevSession.cpu.uTime + prevSession.cpu.sTime)) + ','
                     break
                 case 10:

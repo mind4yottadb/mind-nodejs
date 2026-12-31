@@ -962,7 +962,7 @@
                             ]
                         }
                     ]
-                        },
+                },
                 {
                     "text": "Class: Static-pool",
                     "id": "api/static-pool.md",
@@ -970,9 +970,211 @@
                     "children": [
                         {
                             "text": "Static pool constructor",
-                            "id": "api/static-pool.constructor.md",
+                            "id": "api/static-pool/pool.constructor.md",
                             "icon": "",
                             "children": [
+                            ]
+                        },
+                        {
+                            "text": "changeExtension()",
+                            "id": "api/static-pool/pool.changeExtension.md",
+                            "icon": "methods"
+                        },
+                        {
+                            "text": "changeSize()",
+                            "id": "api/static-pool/pool.changeSize.md",
+                            "icon": "methods"
+                        },
+                        {
+                            "text": "create()",
+                            "id": "api/static-pool/pool.create.md",
+                            "icon": "methods"
+                        },
+                        {
+                            "text": "destroy()",
+                            "id": "api/static-pool/pool.destroy.md",
+                            "icon": "methods"
+                        },
+                        {
+                            "text": "getSession()",
+                            "id": "api/static-pool/pool.getSession.md",
+                            "icon": "methods"
+                        },
+                        {
+                            "text": "getStatus()",
+                            "id": "api/static-pool/pool.getStatus.md",
+                            "icon": "methods"
+                        },
+                        {
+                            "text": "guid",
+                            "id": "api/static-pool/pool.guid.md",
+                            "icon": "properties"
+                        },
+                        {
+                            "text": "noMoreSlotsHits",
+                            "id": "api/static-pool/pool.noMoreSlotsHits.md",
+                            "icon": "events"
+                        },
+                        {
+                            "text": "noMoreSlotsHitsResolved",
+                            "id": "api/static-pool/pool.noMoreSlotsHitsResolved.md",
+                            "icon": "events"
+                        },
+                        {
+                            "text": "remoteDisconnects",
+                            "id": "api/static-pool/pool.remoteDisconnects.md",
+                            "icon": "events"
+                        },
+                        {
+                            "text": "timeoutExpired",
+                            "id": "api/static-pool/pool.timeoutExpired.md",
+                            "icon": "events"
+                        },
+                        {
+                            "text": "resetStatus()",
+                            "id": "api/static-pool/pool.resetStatus.md",
+                            "icon": "methods"
+                        },
+                        {
+                            "text": "rundown()",
+                            "id": "api/static-pool/pool.rundown.md",
+                            "icon": "events"
+                        },
+                        {
+                            "text": "devOps",
+                            "id": "api/static-pool/pool.rundown.md",
+                            "icon": "",
+                            "children": [
+                                {
+                                    "text": "_getDevOpsSession()",
+                                    "id": "api/static-pool/devOps/pool._getDevOpsSession.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "addProcessToPool()",
+                                    "id": "api/static-pool/devOps/pool.addProcessToPool.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "getServerStats()",
+                                    "id": "api/static-pool/devOps/pool.getServerStas.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "removeProcessFromPool()",
+                                    "id": "api/static-pool/devOps/pool.removeProcessFromPool.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "resetServerStats()",
+                                    "id": "api/static-pool/devOps/pool.resetServerStats.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "resetSettings()",
+                                    "id": "api/static-pool/devOps/pool.resetSettings.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "setDumpRequest()",
+                                    "id": "api/static-pool/devOps/pool.setDumpRequest.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "setDumpResponse()",
+                                    "id": "api/static-pool/devOps/pool.setDumpResponse.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "setErrorDump()",
+                                    "id": "api/static-pool/devOps/pool.setErrorDump.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "setIdleTimeout()",
+                                    "id": "api/static-pool/devOps/pool.setIdleTimeout.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "setLogLevel()",
+                                    "id": "api/static-pool/devOps/pool.setLogLevel.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "setStats()",
+                                    "id": "api/static-pool/devOps/pool.setStats.md",
+                                    "icon": "methods"
+                                },
+                                {
+                                    "text": "DUMP_REQUEST_OFF",
+                                    "id": "api/static-pool/devOps/pool.DUMP_REQUEST_OFF.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "DUMP_REQUEST_ON",
+                                    "id": "api/static-pool/devOps/pool.DUMP_REQUEST_ON.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "DUMP_RESPONSE_OFF",
+                                    "id": "api/static-pool/devOps/pool.DUMP_RESPONSE_OFF.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "DUMP_RESPONSE_ON",
+                                    "id": "api/static-pool/devOps/pool.DUMP_RESPONSE_ON.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "ERROR_DUMP_BRIEF",
+                                    "id": "api/static-pool/devOps/pool.ERROR_DUMP_BRIEF.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "ERROR_DUMP_FULL",
+                                    "id": "api/static-pool/devOps/pool.ERROR_DUMP_FULL.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "ERROR_DUMP_NONE",
+                                    "id": "api/static-pool/devOps/pool.ERROR_DUMP_NONE.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "LOG_LEVEL_COMMANDS",
+                                    "id": "api/static-pool/devOps/pool.LOG_LEVEL_COMMANDS.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "LOG_LEVEL_NONE",
+                                    "id": "api/static-pool/devOps/pool.LOG_LEVEL_NONE.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "LOG_LEVEL_SESSIONS",
+                                    "id": "api/static-pool/devOps/pool.LOG_LEVEL_SESSIONS.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "LOG_LEVEL_TIMINGS",
+                                    "id": "api/static-pool/devOps/pool.LOG_LEVEL_TIMINGS.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "STATS_DETAILS",
+                                    "id": "api/static-pool/devOps/pool.STATS_DETAILS.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "STATS_GRAND_TOTALS",
+                                    "id": "api/static-pool/devOps/pool.STATS_GRAND_TOTALS.md",
+                                    "icon": "constants"
+                                },
+                                {
+                                    "text": "STATS_NONE",
+                                    "id": "api/static-pool/devOps/pool.STATS_NONE.md",
+                                    "icon": "constants"
+                                }
                             ]
                         }
                     ]

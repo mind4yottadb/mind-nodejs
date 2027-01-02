@@ -14,8 +14,22 @@ const {expect} = require("chai");
 const {createYdbInstance, sleep} = require("../../utils.cjs");
 const mindServer = require("../../../js");
 
-describe("Pool static: devOps", async () => {
-    describe("setLogLevel()", async () => {
+describe("Pool static: devOps", async function () {
+    this.timeout(50000);
+
+    describe("setLogLevel()", async function () {
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.setLogLevel(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("with LOG_LEVEL_TIMINGS", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -65,7 +79,21 @@ describe("Pool static: devOps", async () => {
         });
     })
 
-    describe("setDumpRequest()", async () => {
+    describe("setDumpRequest()", async function () {
+        this.timeout(50000);
+
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.setDumpRequest(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("with DUMP_REQUEST_ON", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -100,7 +128,19 @@ describe("Pool static: devOps", async () => {
         });
     })
 
-    describe("setDumpResponse()", async () => {
+    describe("setDumpResponse()", async function () {
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.setDumpResponse(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("with DUMP_RESPONSE_ON", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -135,7 +175,19 @@ describe("Pool static: devOps", async () => {
         });
     })
 
-    describe("setStats()", async () => {
+    describe("setStats()", async function () {
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.setStats(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("with STATS_GRAND_TOTALS", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -186,7 +238,19 @@ describe("Pool static: devOps", async () => {
         });
     })
 
-    describe("setErrorDump()", async () => {
+    describe("setErrorDump()", async function () {
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.setErrorDump(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("with ERROR_DUMP_NONE", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -237,7 +301,19 @@ describe("Pool static: devOps", async () => {
         });
     })
 
-    describe("setIdleTimeout()", async () => {
+    describe("setIdleTimeout()", async function () {
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.setIdleTimeout(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("with 0 (unlimited)", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -288,7 +364,19 @@ describe("Pool static: devOps", async () => {
         });
     })
 
-    describe("getServerStats()", async () => {
+    describe("getServerStats()", async function () {
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.getServerStats(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("small pool, no extension, randomly get and release sessions, trigger some waitHits in stats", async () => {
             const pool = new mindServer.staticPool(2)
 
@@ -414,9 +502,154 @@ describe("Pool static: devOps", async () => {
 
             expect(captureResult.length > 40)
         })
+
+        it("small pool, no extension, randomly get and release sessions, verify callsCounter is > 0", async () => {
+            const pool = new mindServer.staticPool(2)
+
+            await pool.create('127.0.0.1', 10000, 'admin', 'admin', {})
+
+            function getRandomInt(max) {
+                return Math.floor(Math.random() * max);
+            }
+
+            let max1 = 100
+            let max2 = 100
+            let max3 = 100
+            let max4 = 100
+
+            const captureDuration = 5000
+            const captureInterval = 100
+            let captureTimer
+            const captureResult = []
+
+
+            // set up the capture
+            setTimeout(() => {
+                clearInterval(captureTimer)
+            }, captureDuration)
+
+            captureTimer = setInterval(async () => {
+                captureResult.push(await pool.devOps.getServerStats())
+
+            }, captureInterval)
+
+
+            // and start executing commands
+            const int1 = setInterval((async () => {
+                max1--
+
+                if (max1 === 0) {
+                    clearInterval(int1)
+
+                    return
+                }
+
+                const session = await pool.getSession()
+
+                try {
+                    const cwd = await session.process.cwdGet()
+
+                } catch (err) {
+                    console.log(err.message)
+                }
+                session.done()
+
+            }), getRandomInt(5) * 10)
+
+            const int2 = setInterval((async () => {
+                max2--
+
+                if (max2 === 0) {
+                    clearInterval(int2)
+
+                    return
+                }
+
+                const session = await pool.getSession()
+
+                try {
+                    const cwd = await session.fs.readTree('/opt/yottadb/current/plugin/etc/mind', '*.*')
+
+                } catch (err) {
+                    console.log(err.message)
+                }
+                session.done()
+
+            }), getRandomInt(10) * 10)
+
+            const int3 = setInterval((async () => {
+                max3--
+
+                if (max3 === 0) {
+                    clearInterval(int3)
+
+                    return
+                }
+
+                const session = await pool.getSession()
+                try {
+                    const cwd = await session.process.cwdGet()
+
+                } catch (err) {
+                    console.log(err.message)
+                }
+                session.done()
+
+            }), getRandomInt(10) * 10)
+
+            const int4 = setInterval((async () => {
+                max4--
+
+                if (max4 === 0) {
+                    clearInterval(int4)
+
+                    return
+                }
+
+                const session = await pool.getSession()
+                try {
+                    const cwd = await session.fs.readDir('/opt/yottadb/current')
+
+                } catch (err) {
+                    console.log(err.message)
+                }
+                session.done()
+
+            }), getRandomInt(10) * 10)
+
+            await sleep(6000)
+
+            clearInterval(int1)
+            clearInterval(int2)
+            clearInterval(int3)
+            clearInterval(int4)
+
+            pool.destroy()
+
+            expect(captureResult.length > 40)
+
+            captureResult.forEach((result) => {
+                result.forEach((session) => {
+                    expect(session.callsCounter).greaterThan(0)
+
+                })
+            })
+        })
     })
 
-    describe("resetSettings()", async () => {
+    describe("resetSettings()", async function () {
+        it("with no initialized pool", async function () {
+            const pool = new mindServer.staticPool(2)
+
+            try {
+                await pool.devOps.resetSettings(pool.devOps.LOG_LEVEL_TIMINGS)
+
+            } catch (err) {
+                expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+            }
+
+        });
+
         it("with logLevel", async function () {
             const pool = new mindServer.staticPool(2)
             await pool.create('127.0.0.1', 10000, 'admin', 'admin')
@@ -542,7 +775,19 @@ describe("Pool static: devOps", async () => {
     })
 })
 
-describe("resetServerStats()", async () => {
+describe("resetServerStats()", async function () {
+    it("with no initialized pool", async function () {
+        const pool = new mindServer.staticPool(2)
+
+        try {
+            await pool.devOps.resetServerStats(pool.devOps.LOG_LEVEL_TIMINGS)
+
+        } catch (err) {
+            expect(err.message).to.contain('POOL_NOT_INITIALIZED')
+        }
+
+    });
+
     it("plain", async function () {
         const pool = new mindServer.staticPool(2)
         await pool.create('127.0.0.1', 10000, 'admin', 'admin')

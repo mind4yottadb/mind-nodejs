@@ -44,12 +44,14 @@ The extensions are processes created at request time to execute the call and the
 
 Currently supported parameters in the `poolOptions`:
 
-| Path                           | Datatype | Default value | Description                                                              |
-|:-------------------------------|:---------|---------------|--------------------------------------------------------------------------|
-| `extensions.retry.count`       | Number   | 30            | The number of retries                                                    |
-| `extensions.retry.delay`       | Number   | 10            | The delay between the retries in ms.                                     |
-| `extensions.retry.delayRndMin` | Number   | 10            | The minimum value (in ms.) of the random offset to be added to the delay |
-| `extensions.retry.delayRndMax` | Number   | 20            | The minimum value (in ms.) of the random offset to be added to the delay |
+| Path                           | Datatype | Default value | Description                                                                |
+|:-------------------------------|:---------|---------------|----------------------------------------------------------------------------|
+| `extensions.retry.count`       | Number   | 30            | The number of retries                                                      |
+| `extensions.retry.delay`       | Number   | 10            | The delay between the retries in ms.                                       |
+| `extensions.retry.delayRndMin` | Number   | 10            | The minimum value (in ms.) of the random offset to be added to the delay   |
+| `extensions.retry.delayRndMax` | Number   | 20            | The minimum value (in ms.) of the random offset to be added to the delay   |
+| `devOpsCallTimeout`            | Number   | 10000         | The timeout (in ms.) to wait for a devOps process before to throw an error |
+| `devOpsProcessRetryDelay`      | Number   | 5             | The delay (in ms.) to add to the devOps._getDevOpsProcess timeout          |
 
 > The delay between the retries adds a random number of ms. (using the min and max) to reduce the risk of collision when
 > running at high speed

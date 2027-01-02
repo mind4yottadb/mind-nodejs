@@ -96,6 +96,9 @@ describe("getStatus()", async () => {
         expect(status.stats.noMoreSlotsHitsResolved).to.be.equal(0)
         expect(status.stats.timeoutExpired).to.be.equal(0)
         expect(status.stats.remoteDisconnects).to.be.equal(0)
+        expect(status.stats.extendsDynamicDone).to.be.equal(0)
+        expect(status.stats.extendsDynamicReused).to.be.equal(0)
+        expect(status.stats.extendsDynamicRemoved).to.be.equal(0)
 
         pool.destroy()
     });
@@ -119,6 +122,9 @@ describe("getStatus()", async () => {
         expect(typeof status.stats.noMoreSlotsHitsResolved).to.be.equal('string')
         expect(typeof status.stats.timeoutExpired).to.be.equal('string')
         expect(typeof status.stats.remoteDisconnects).to.be.equal('string')
+        expect(typeof status.stats.extendsDynamicDone).to.be.equal('string')
+        expect(typeof status.stats.extendsDynamicReused).to.be.equal('string')
+        expect(typeof status.stats.extendsDynamicRemoved).to.be.equal('string')
 
         pool.destroy()
     });
@@ -142,6 +148,10 @@ describe("getStatus()", async () => {
         pool.stats.timeoutExpired = 123456
         pool.stats.remoteDisconnects = 123456
 
+        pool.stats.extendsDynamicDone = 654321
+        pool.stats.extendsDynamicReused = 654321
+        pool.stats.extendsDynamicRemoved = 654321
+
         const status = await pool.getStatus(true)
 
         expect(status.stats.sessionsCreatedOk).to.be.equal('123,456')
@@ -156,7 +166,9 @@ describe("getStatus()", async () => {
         expect(status.stats.noMoreSlotsHits).to.be.equal('123,456')
         expect(status.stats.noMoreSlotsHitsResolved).to.be.equal('123,456')
         expect(status.stats.timeoutExpired).to.be.equal('123,456')
-        expect(status.stats.remoteDisconnects).to.be.equal('123,456')
+        expect(status.stats.extendsDynamicDone).to.be.equal('654,321')
+        expect(status.stats.extendsDynamicReused).to.be.equal('654,321')
+        expect(status.stats.extendsDynamicRemoved).to.be.equal('654,321')
 
         pool.destroy()
     });
@@ -182,6 +194,10 @@ describe("resetStatus()", async () => {
         pool.stats.timeoutExpired = 123456
         pool.stats.remoteDisconnects = 123456
 
+        pool.stats.extendsDynamicDone = 654321
+        pool.stats.extendsDynamicReused = 654321
+        pool.stats.extendsDynamicRemoved = 654321
+
         let status = await pool.getStatus(true)
 
         expect(status.stats.sessionsCreatedOk).to.be.equal('123,456')
@@ -197,6 +213,9 @@ describe("resetStatus()", async () => {
         expect(status.stats.noMoreSlotsHitsResolved).to.be.equal('123,456')
         expect(status.stats.timeoutExpired).to.be.equal('123,456')
         expect(status.stats.remoteDisconnects).to.be.equal('123,456')
+        expect(status.stats.extendsDynamicDone).to.be.equal('654,321')
+        expect(status.stats.extendsDynamicReused).to.be.equal('654,321')
+        expect(status.stats.extendsDynamicRemoved).to.be.equal('654,321')
 
         pool.resetStatus()
 
@@ -215,6 +234,9 @@ describe("resetStatus()", async () => {
         expect(status.stats.noMoreSlotsHitsResolved).to.be.equal(0)
         expect(status.stats.timeoutExpired).to.be.equal(0)
         expect(status.stats.remoteDisconnects).to.be.equal(0)
+        expect(status.stats.extendsDynamicDone).to.be.equal(0)
+        expect(status.stats.extendsDynamicReused).to.be.equal(0)
+        expect(status.stats.extendsDynamicRemoved).to.be.equal(0)
 
         pool.destroy()
     });

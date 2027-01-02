@@ -29,7 +29,7 @@ const login = require('./login')
 const utils = require('./utils')
 const errors = require("./errors");
 
-const requiredMind = '0.31.0'         // required server version
+const requiredMind = '0.33.0'         // required server version
 
 module.exports = {
     session: class mind extends EventEmitter {
@@ -282,8 +282,11 @@ module.exports = {
                     delay: 10,               // delay between the retries in ms. Values: 10 - 1000
                     delayRndMin: 10,         // minimum rnd value to be added to the delay in ms. Values: 1 - 100
                     delayRndMax: 20         // maximum rnd value to be added to the delay in ms. Values: 1 - 1000
+                },
+                dynamicMode: {
+                    retainTime: 0,           // if greater than 0, it will reuse the extension. Value is in SECONDS
                 }
-            }
+            },
         }
         extensionInUse = 0          // how many extension sessions are currently in use
         sessions = []                 // sessions array
@@ -306,6 +309,9 @@ module.exports = {
             extendsRemoved: 0,              // how many extends got removed
             extendsPeak: 0,                 // the maximum number of extensions used in the pool
             extendsDone: 0,                 // the number of extended sessions that were terminated with done()
+            extendsDynamicDone: 0,           // number of dynamic extensions done
+            extendsDynamicReused: 0,        // number of dynamic extensions re-used
+            extendsDynamicRemoved: 0,        // number of dynamic extensions removed
 
             noMoreSlotsHits: 0,             // how many times no more slots were available and the getSession() had to wait
             noMoreSlotsHitsResolved: 0,     // how many sessions got successfully released when pool is fully busy
@@ -314,8 +320,12 @@ module.exports = {
         }
 
         devOps = {
-            session: {},
-            sessionInUse: false,
+            session: {},                    // the devOps session
+            sessionInUse: false,            // devOp session inUse flag
+            sessions: {},                   // mirror of pool.sessions()
+            devOpsProcessRetryDelay: 5,     // pool time (in ms.) of the timeout circuitry of _static_pool._getDevOpsProcess()
+            devOpsCallTimeout: 10000,       // timeout (in ms.) of all devOps calls using _static_pool._getDevOpsProcess()
+
             _getDevOpsSession: function (timeout = 0) {
                 return staticPool.devOps._getDevOpsSession(this, timeout)
             },
@@ -354,6 +364,14 @@ module.exports = {
 
             resetServerStats: async function () {
                 return await staticPool.devOps.resetServerStats(this)
+            },
+
+            addProcessToPool: async function (GUID, pid) {
+                return await staticPool.devOps.addProcessToPool(this, GUID, pid)
+            },
+
+            removeProcessFromPool: async function (GUID, pid) {
+                return await staticPool.devOps.removeProcessFromPool(this, GUID, pid)
             }
         }
 
@@ -438,6 +456,48 @@ module.exports = {
                             this.poolOptions.extensions.retry.delayRndMax = options.extensions.retry.delayRndMax
                         }
                     }
+
+                    if (options.extensions.dynamicMode) {
+                        if (typeof options.extensions.dynamicMode !== 'object' || options.extensions.dynamicMode === null) {
+                            throw new Error(errors.PARAM_NOT_OBJECT + 'extensions.dynamicMode must be an object')
+                        }
+
+                        if (options.extensions.dynamicMode.retainTime) {
+                            if (typeof (options.extensions.dynamicMode.retainTime) !== 'number') {
+                                throw new Error(errors.PARAM_NOT_NUMBER + 'dynamicMode.retainTime must be a number')
+                            }
+
+                            if (options.extensions.dynamicMode.retainTime < 0 || options.extensions.dynamicMode.retainTime > 100000) {
+                                throw new Error(errors.PARAM_BAD_VALUE + 'dynamicMode.retainTime must be >= 0 and < 100000')
+                            }
+
+                            this.poolOptions.extensions.dynamicMode.retainTime = options.extensions.dynamicMode.retainTime
+                        }
+                    }
+                }
+
+                if (options.devOpsProcessRetryDelay) {
+                    if (typeof (options.devOpsProcessRetryDelay) !== 'number') {
+                        throw new Error(errors.PARAM_NOT_NUMBER + 'devOpsProcessRetryDelay must be a number')
+                    }
+
+                    if (options.devOpsProcessRetryDelay < 2 || options.devOpsProcessRetryDelay > 100) {
+                        throw new Error(errors.PARAM_BAD_VALUE + 'devOpsProcessRetryDelay must be >= 2 and < 100')
+                    }
+
+                    this.devOps.devOpsProcessRetryDelay = options.devOpsProcessRetryDelay
+                }
+
+                if (options.devOpsCallTimeout) {
+                    if (typeof (options.devOpsCallTimeout) !== 'number') {
+                        throw new Error(errors.PARAM_NOT_NUMBER + 'devOpsCallTimeout must be a number')
+                    }
+
+                    if (options.devOpsCallTimeout < 5 || options.devOpsCallTimeout > 100000) {
+                        throw new Error(errors.PARAM_BAD_VALUE + 'devOpsCallTimeout must be >= 5 and < 100000')
+                    }
+
+                    this.devOps.devOpsCallTimeout = options.devOpsCallTimeout
                 }
             }
 
@@ -512,6 +572,11 @@ module.exports = {
                 },
 
                 session: {
+                    enumerable: false,
+                    configurable: true
+                },
+
+                sessions: {
                     enumerable: false,
                     configurable: true
                 },
@@ -615,6 +680,8 @@ module.exports = {
                 },
 
             })
+
+            this.devOps.sessions = this.sessions
         }
 
         create = async function (host, port, username, password, options = {}) {

@@ -1192,7 +1192,7 @@ describe("session.setLogLevel()", async () => {
 
             await ydb.session.resetSettings()
             res = await ydb.session.getCurrentSettings()
-            expect(res.idleTimeout).to.be.equal(30)
+            expect(res.idleTimeout).to.be.equal(0)
 
             ydb.disconnect()
         });
